@@ -1,0 +1,81 @@
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  ParseIntPipe,
+  Post,
+} from '@nestjs/common';
+import {
+  ApiBody,
+  ApiOperation,
+  ApiResponse,
+  ApiTags,
+} from '@nestjs/swagger';
+
+import { InvoiceService } from './invoice.service';
+import { CreateInvoiceDto } from './dto/create-invoice.dto';
+
+@ApiTags('Invoices')
+@Controller('invoice')
+export class InvoiceController {
+  constructor(
+    private readonly invoiceService: InvoiceService,
+  ) {}
+
+  @Get()
+  @ApiOperation({
+    summary: 'Get all invoices',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Invoices fetched successfully.',
+  })
+  findAll() {
+    return this.invoiceService.findAll();
+  }
+
+  @Get(':id')
+  @ApiOperation({
+    summary: 'Get invoice by id',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Invoice fetched successfully.',
+  })
+  @ApiResponse({
+    status: 404,
+    description: 'Invoice not found.',
+  })
+  findById(
+    @Param('id', ParseIntPipe)
+    id: number,
+  ) {
+    return this.invoiceService.findById(id);
+  }
+
+  @Post()
+  @ApiOperation({
+    summary: 'Create invoice',
+  })
+  @ApiBody({
+    type: CreateInvoiceDto,
+  })
+  @ApiResponse({
+    status: 201,
+    description: 'Invoice created successfully.',
+  })
+  @ApiResponse({
+    status: 404,
+    description:
+      'Customer, Product or Unit not found.',
+  })
+  create(
+    @Body()
+    createInvoiceDto: CreateInvoiceDto,
+  ) {
+    return this.invoiceService.create(
+      createInvoiceDto,
+    );
+  }
+}
