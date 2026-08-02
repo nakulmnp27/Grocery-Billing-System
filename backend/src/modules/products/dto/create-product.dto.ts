@@ -1,0 +1,40 @@
+import {
+  ArrayNotEmpty,
+  IsArray,
+  IsNotEmpty,
+  IsNumber,
+  IsPositive,
+  IsString,
+} from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
+
+export class CreateProductDto {
+  @ApiProperty({
+    example: 'Rice',
+  })
+  @IsString()
+  @IsNotEmpty()
+  name: string;
+
+  @ApiProperty({
+    example: '1006',
+  })
+  @IsString()
+  @IsNotEmpty()
+  hsnCode: string;
+
+  @ApiProperty({
+    example: 5,
+  })
+  @IsNumber()
+  @IsPositive()
+  gstPercentage: number;
+
+  @ApiProperty({
+    example: [1, 2],
+  })
+  @IsArray()
+  @ArrayNotEmpty()
+  @IsNumber({}, { each: true })
+  unitIds: number[];
+}

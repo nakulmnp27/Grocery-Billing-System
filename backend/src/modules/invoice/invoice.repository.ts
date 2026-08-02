@@ -1,0 +1,170 @@
+import { Injectable } from '@nestjs/common';
+import { PrismaService } from 'src/prisma/prisma.service';
+
+import { CreateInvoiceDto } from './dto/create-invoice.dto';
+import { InvoiceItemData } from './invoice-item.interface';
+import { invoiceCalculationKeys } from './constants/invoice.constant';
+
+@Injectable()
+export class InvoiceRepository {
+  constructor(
+    private readonly prisma: PrismaService,
+  ) {}
+
+  async findAll() {
+    return this.prisma.invoice.findMany({
+      include: {
+        invoiceItems: true,
+      },
+      orderBy: {
+        id: 'desc',
+      },
+    });
+  }
+
+  async findById(id: number) {
+    return this.prisma.invoice.findUnique({
+      where: {
+        id,
+      },
+      include: {
+        invoiceItems: true,
+      },
+    });
+  }
+
+  async findCustomerById(id: number) {
+    return this.prisma.customer.findFirst({
+      where: {
+        id,
+        isActive: true,
+      },
+    });
+  }
+
+  async findProductsByIds(productIds: number[]) {
+    return this.prisma.product.findMany({
+      where: {
+        id: {
+          in: productIds,
+        },
+        isActive: true,
+      },
+    });
+  }
+
+  async findUnitsByIds(unitIds: number[]) {
+    return this.prisma.unit.findMany({
+      where: {
+        id: {
+          in: unitIds,
+        },
+        isActive: true,
+      },
+    });
+  }
+
+  async findProductUnits(productIds: number[]) {
+    return this.prisma.productUnit.findMany({
+      where: {
+        productId: {
+          in: productIds,
+        },
+      },
+    });
+  }
+
+  async create(
+    createInvoiceDto: CreateInvoiceDto,
+    customerName: string,
+    customerMobile: string | null,
+    subTotal: number,
+    totalGst: number,
+    totalProfit: number,
+    grandTotal: number,
+    invoiceItems: InvoiceItemData[],
+  ) {
+    const invoiceId = await this.prisma.$transaction(
+      async (tx) => {
+        const invoice = await tx.invoice.create({
+          data: {
+            customerId:
+              createInvoiceDto.customerId,
+
+            customerName,
+
+            customerMobile,
+
+            subTotal,
+
+            totalGst,
+
+            totalProfit,
+
+            grandTotal,
+
+            invoiceNumber: '',
+          },
+        });
+
+        const invoiceNumber = invoice.id
+          .toString()
+          .padStart(
+            invoiceCalculationKeys.invoiceNumberLength,
+            '0',
+          );
+
+        await tx.invoice.update({
+          where: {
+            id: invoice.id,
+          },
+          data: {
+            invoiceNumber,
+          },
+        });
+
+        await tx.invoiceItem.createMany({
+          data: invoiceItems.map((item) => ({
+            invoiceId: invoice.id,
+
+            productId: item.productId,
+            productName: item.productName,
+
+            hsnCode: item.hsnCode,
+
+            purchaseRate: item.purchaseRate,
+            profitPerUnit: item.profitPerUnit,
+            sellingRate: item.sellingRate,
+
+            unitId: item.unitId,
+            unitName: item.unitName,
+
+            quantity: item.quantity,
+
+            gstPercentage: item.gstPercentage,
+            taxableAmount: item.taxableAmount,
+            gstTax: item.gstTax,
+
+            lineProfit: item.lineProfit,
+
+            totalAmount: item.totalAmount,
+          })),
+        });
+
+        return invoice.id;
+      },
+      {
+        timeout: 10000,
+      },
+    );
+
+    return this.prisma.invoice.findUnique({
+      where: {
+        id: invoiceId,
+      },
+      include: {
+        invoiceItems: true,
+      },
+    });
+  }
+}
