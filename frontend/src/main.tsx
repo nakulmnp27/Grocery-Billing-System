@@ -3,12 +3,20 @@ import ReactDOM from 'react-dom/client';
 
 import '@fontsource/roboto';
 
+import { CssBaseline, ThemeProvider } from '@mui/material';
+
+import theme  from './common/theme/theme';
+
+
 import App from './App';
 
 ReactDOM.createRoot(
   document.getElementById('root')!,
 ).render(
   <React.StrictMode>
-    <App />
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      <App />
+    </ThemeProvider>
   </React.StrictMode>,
 );
