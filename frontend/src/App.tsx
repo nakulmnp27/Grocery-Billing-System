@@ -1,16 +1,18 @@
+import { BrowserRouter } from 'react-router-dom';
+import { Toaster } from 'react-hot-toast';
+
+import AppRoutes from './common/routes/AppRoutes';
+
 function App() {
   return (
-    <div
-      style={{
-        minHeight: '100vh',
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        fontFamily: 'Roboto, sans-serif',
-      }}
-    >
-      <h1>Hello Grocery Billing 👋</h1>
-    </div>
+    <BrowserRouter>
+      <AppRoutes />
+
+      <Toaster
+        position="top-right"
+        reverseOrder={false}
+      />
+    </BrowserRouter>
   );
 }
 

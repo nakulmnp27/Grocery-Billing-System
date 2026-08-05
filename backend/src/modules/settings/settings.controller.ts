@@ -25,7 +25,12 @@ export class SettingsController {
     description: 'Store settings retrieved successfully.',
   })
   async getSettings() {
-    return this.settingsService.getSettings();
+    const settings =await this.settingsService.getSettings();
+    return {
+      success: true,
+      message: 'Store settings fetched successfully.',
+      data: settings,
+    };
   }
 
   @Put()
@@ -45,6 +50,11 @@ export class SettingsController {
   async saveSettings(
     @Body() createSettingsDto: CreateSettingsDto,
   ) {
-    return this.settingsService.saveSettings(createSettingsDto);
+    const settings = await this.settingsService.saveSettings(createSettingsDto);
+    return {
+      success: true,
+      message: 'Store settings updated successfully.',
+      data: settings,
+    };
   }
 }
