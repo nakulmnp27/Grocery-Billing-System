@@ -3,7 +3,7 @@ import { PrismaService } from 'src/prisma/prisma.service';
 
 import { CreateInvoiceDto } from './dto/create-invoice.dto';
 import { InvoiceItemData } from './invoice-item.interface';
-import { invoiceCalculationKeys } from './constants/invoice.constant';
+import { invoiceCalculationKeys, invoiceStatus } from './constants/invoice.constant';
 
 @Injectable()
 export class InvoiceRepository {
@@ -32,6 +32,134 @@ export class InvoiceRepository {
       },
     });
   }
+
+  async findDraftByCustomerId(
+  customerId: number,
+) {
+  return this.prisma.invoice.findFirst({
+    where: {
+      customerId,
+
+      status:
+        invoiceStatus.draft,
+    },
+include: {
+  invoiceItems: {
+    include: {
+      product: {
+        include: {
+          productUnits: {
+            include: {
+              unit: true,
+            },
+          },
+        },
+      },
+      unit: true,
+    },
+  },
+}
+  });
+}
+
+async updateDraft(
+  invoiceId: number,
+  customerName: string,
+  customerMobile: string | null,
+  subTotal: number,
+  totalGst: number,
+  totalProfit: number,
+  grandTotal: number,
+  invoiceItems: InvoiceItemData[],
+) {
+  return this.prisma.$transaction(
+    async (tx) => {
+      await tx.invoice.update({
+        where: {
+          id: invoiceId,
+        },
+        data: {
+          customerName,
+
+          customerMobile,
+
+          subTotal,
+
+          totalGst,
+
+          totalProfit,
+
+          grandTotal,
+        },
+      });
+
+      await tx.invoiceItem.deleteMany({
+        where: {
+          invoiceId,
+        },
+      });
+
+      await tx.invoiceItem.createMany({
+        data: invoiceItems.map(
+          (item) => ({
+            invoiceId,
+
+            productId:
+              item.productId,
+
+            productName:
+              item.productName,
+
+            hsnCode:
+              item.hsnCode,
+
+            purchaseRate:
+              item.purchaseRate,
+
+            profitPerUnit:
+              item.profitPerUnit,
+
+            sellingRate:
+              item.sellingRate,
+
+            unitId:
+              item.unitId,
+
+            unitName:
+              item.unitName,
+
+            quantity:
+              item.quantity,
+
+            gstPercentage:
+              item.gstPercentage,
+
+            taxableAmount:
+              item.taxableAmount,
+
+            gstTax:
+              item.gstTax,
+
+            lineProfit:
+              item.lineProfit,
+
+            totalAmount:
+              item.totalAmount,
+          }),
+        ),
+      });
+
+      return tx.invoice.findUnique({
+        where: {
+          id: invoiceId,
+        },
+        include: {
+          invoiceItems: true,
+        },
+      });
+    },
+  );
+}
 
   async findCustomerById(id: number) {
     return this.prisma.customer.findFirst({
@@ -102,6 +230,7 @@ export class InvoiceRepository {
             totalProfit,
 
             grandTotal,
+            status:createInvoiceDto.status,
 
             invoiceNumber: '',
           },

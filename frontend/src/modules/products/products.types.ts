@@ -1,8 +1,19 @@
 import type { ApiResponse } from '../../common/types/api.types';
 
+import type { Unit } from '../units/units.types';
+
 export type ProductUnit = {
   id: number;
-  name: string;
+
+  productId: number;
+
+  unitId: number;
+
+  createdAt: string;
+
+  updatedAt: string;
+
+  unit: Unit;
 };
 
 export type Product = {
@@ -16,7 +27,7 @@ export type Product = {
 
   isActive: boolean;
 
-  units: ProductUnit[];
+  productUnits: ProductUnit[];
 
   createdAt: string;
 
@@ -33,8 +44,7 @@ export type CreateProduct = {
   unitIds: number[];
 };
 
-export type UpdateProduct =
-  CreateProduct;
+export type UpdateProduct = CreateProduct;
 
 export type ProductsResponse =
   ApiResponse<Product[]>;

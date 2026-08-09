@@ -13,6 +13,9 @@ export const invoiceMessages = {
 
   invalidProductUnit:
     'Selected unit is not mapped to the product.',
+
+  updated:
+    'Draft updated successfully.',
 };
 
 export const invoiceCalculationKeys = {
@@ -22,3 +25,9 @@ export const invoiceCalculationKeys = {
 export const invoiceDefaults = {
   zero: 0,
 };
+
+export const invoiceStatus = {
+  draft: 'DRAFT',
+
+  completed: 'COMPLETED',
+} as const;

@@ -17,7 +17,7 @@ import { InvoiceService } from './invoice.service';
 import { CreateInvoiceDto } from './dto/create-invoice.dto';
 
 @ApiTags('Invoices')
-@Controller('invoice')
+@Controller('invoices')
 export class InvoiceController {
   constructor(
     private readonly invoiceService: InvoiceService,
@@ -34,6 +34,19 @@ export class InvoiceController {
   findAll() {
     return this.invoiceService.findAll();
   }
+
+  @Get('draft/:customerId')
+findDraftByCustomerId(
+  @Param(
+    'customerId',
+    ParseIntPipe,
+  )
+  customerId: number,
+) {
+  return this.invoiceService.findDraftByCustomerId(
+    customerId,
+  );
+}
 
   @Get(':id')
   @ApiOperation({

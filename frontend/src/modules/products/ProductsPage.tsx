@@ -8,6 +8,7 @@ import ConfirmDialog from '../../common/components/ConfirmDialog';
 
 import ProductDialog from './components/ProductDialog';
 import ProductsTable from './components/ProductsTable';
+import CrudDataState from '../../common/components/CrudDataState';
 
 import useProducts from './hooks/useProducts';
 
@@ -60,7 +61,7 @@ function ProductsPage() {
         onAdd={openAddDialog}
       />
 
-      {loading ? (
+      {/* {loading ? (
         <CircularProgress />
       ) : filteredProducts.length ===
         0 ? (
@@ -84,7 +85,20 @@ function ProductsPage() {
             openDeleteDialog
           }
         />
-      )}
+      )} */}
+      <CrudDataState
+  loading={loading}
+  isEmpty={
+    filteredProducts.length === 0
+  }
+  emptyMessage="No products found."
+>
+  <ProductsTable
+    products={filteredProducts}
+    onEdit={openEditDialog}
+    onDelete={openDeleteDialog}
+  />
+</CrudDataState>
 
       <ProductDialog
         open={dialogOpen}

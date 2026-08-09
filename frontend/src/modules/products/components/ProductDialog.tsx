@@ -63,7 +63,7 @@ const getDefaultValues = (
     product?.gstPercentage ?? 0,
 
   unitIds:
-    product?.units?.map(
+    product?.productUnits?.map(
       (unit) => unit.id,
     ) ?? [],
 });

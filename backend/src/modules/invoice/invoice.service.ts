@@ -9,6 +9,9 @@ import { InvoiceCalculationService } from './invoice-calculation.service';
 import { CreateInvoiceDto } from './dto/create-invoice.dto';
 
 import { invoiceMessages } from './constants/invoice.constant';
+import {
+  invoiceStatus,
+} from './constants/invoice.constant';
 
 interface CalculationItem {
   productId: number;
@@ -192,6 +195,45 @@ export class InvoiceService {
         calculationItems,
       );
 
+      if (
+  createInvoiceDto.status ===
+  invoiceStatus.draft &&
+  createInvoiceDto.customerId
+) {
+  const existingDraft =
+    await this.invoiceRepository.findDraftByCustomerId(
+      createInvoiceDto.customerId,
+    );
+
+  if (existingDraft) {
+    const invoice =
+      await this.invoiceRepository.updateDraft(
+        existingDraft.id,
+
+        customerName,
+
+        customerMobile,
+
+        subTotal,
+
+        totalGst,
+
+        totalProfit,
+
+        grandTotal,
+
+        invoiceItems,
+      );
+
+    return {
+      success: true,
+      message:
+        invoiceMessages.updated,
+      data: invoice,
+    };
+  }
+}
+
     const invoice =
       await this.invoiceRepository.create(
         createInvoiceDto,
@@ -210,4 +252,18 @@ export class InvoiceService {
       data: invoice,
     };
   }
+  
+async findDraftByCustomerId(
+  customerId: number,
+) {
+  const draft =
+    await this.invoiceRepository.findDraftByCustomerId(
+      customerId,
+    );
+
+  return {
+    success: true,
+    data: draft,
+  };
+}
 }
