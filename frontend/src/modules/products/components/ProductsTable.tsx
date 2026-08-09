@@ -86,7 +86,7 @@ function ProductsTable({
                   useFlexGap
                   flexWrap="wrap"
                 >
-                  {product.units?.map((unit) => (
+                  {product?.productUnits?.map((unit) => (
                     <Chip
                       key={unit.id}
                       label={unit.name}

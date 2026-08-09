@@ -1,18 +1,20 @@
-import { BrowserRouter } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
+import { RouterProvider } from 'react-router-dom';
 
-import AppRoutes from './common/routes/AppRoutes';
+import router from './common/routes/Routes';
 
 function App() {
   return (
-    <BrowserRouter>
-      <AppRoutes />
+    <>
+      <RouterProvider
+        router={router}
+      />
 
       <Toaster
         position="top-right"
         reverseOrder={false}
       />
-    </BrowserRouter>
+    </>
   );
 }
 

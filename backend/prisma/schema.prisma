@@ -115,11 +115,13 @@ model Invoice {
   totalProfit Decimal @db.Decimal(10,2) @map("total_profit")
 
   grandTotal Decimal @db.Decimal(10,2) @map("grand_total")
+  status InvoiceStatus @default(DRAFT)
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
   invoiceItems InvoiceItem[]
+  @@index([status])
 
   @@map("invoices")
 }
@@ -163,4 +165,9 @@ model InvoiceItem {
   createdAt DateTime @default(now()) @map("created_at")
 
   @@map("invoice_items")
+}
+
+enum InvoiceStatus {
+  DRAFT
+  COMPLETED
 }
