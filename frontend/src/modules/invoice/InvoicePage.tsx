@@ -194,6 +194,8 @@ useEffect(() => {
     gap: 2,
     mt: 3,
     flexWrap: 'wrap',
+    width: '100%',
+    overflow: 'hidden',
   }}
 >
   <Button

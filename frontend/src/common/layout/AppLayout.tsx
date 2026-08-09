@@ -85,16 +85,18 @@ function AppLayout() {
           </Drawer>
         </Box>
 
-        <Box
-          component="main"
-          sx={{
-            flex: 1,
-            p: {
-              xs: 2,
-              sm: 3,
-            },
-          }}
-        >
+<Box
+  component="main"
+  sx={{
+    flex: 1,
+    minWidth: 0,
+    overflow: 'hidden',
+    p: {
+      xs: 2,
+      sm: 3,
+    },
+  }}
+>
           <Toolbar />
 
           <Outlet />
