@@ -27,8 +27,6 @@ import UnsavedChangesDialog from './components/UnsavedChangesDialog'
 
 function InvoicePage() {
   const {
-    loading,
-
     saving,
 
     customers,
@@ -36,8 +34,6 @@ function InvoicePage() {
     products,
 
     selectedCustomer,
-
-    setSelectedCustomer,
 
     currentItem,
 
@@ -267,20 +263,19 @@ useEffect(() => {
     confirmLeaveOpen
   }
   onStay={() => {
-    blocker.reset();
+    blocker.reset?.();
 
     setConfirmLeaveOpen(
       false,
     );
   }}
   onDiscard={() => {
-    blocker.proceed();
+    blocker.proceed?.();
 
     setConfirmLeaveOpen(
       false,
     );
   }}
-  onSaveDraft={() => {}}
 />
     </>
   );

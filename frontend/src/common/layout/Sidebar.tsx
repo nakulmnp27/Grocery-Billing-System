@@ -11,7 +11,7 @@ import {
 
 import { NavLink } from 'react-router-dom';
 
-import sidebarItems from './sidebarItems';
+import sidebarItems from './SidebarItems';
 
 type SidebarProps = {
   onNavigate?: () => void;
@@ -93,8 +93,10 @@ function Sidebar({ onNavigate }: SidebarProps) {
                 primary={item.title}
                 slotProps={{
                   primary: {
-                    fontSize: 15,
-                    fontWeight: 500,
+                    sx: {
+                      fontSize: 15,
+                      fontWeight: 500,
+                    },
                   },
                 }}
               />

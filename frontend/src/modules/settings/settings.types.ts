@@ -39,4 +39,4 @@ export type StoreSettingsResponse =
   ApiResponse<StoreSettings | null>;
 
 export type UpdateStoreSettingsResponse =
-  ApiResponse<UpdateStoreSettings>;
+  ApiResponse<StoreSettings>;

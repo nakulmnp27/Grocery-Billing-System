@@ -4,6 +4,8 @@ import {
   useState,
 } from 'react';
 
+import type { Moment } from 'moment';
+
 import toast from 'react-hot-toast';
 
 import {
@@ -54,12 +56,12 @@ function useBills() {
   const [
     fromDate,
     setFromDate,
-  ] = useState<Date | null>(null);
+  ] = useState<Moment | null>(null);
 
   const [
     toDate,
     setToDate,
-  ] = useState<Date | null>(null);
+  ] = useState<Moment | null>(null);
 
   const loadBills = useCallback(
     async () => {

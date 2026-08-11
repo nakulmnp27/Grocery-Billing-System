@@ -1,7 +1,6 @@
 import axiosInstance from '../../common/api/axios';
 
 import type {
-  StoreSettings,
   UpdateStoreSettings,
   StoreSettingsResponse,
   UpdateStoreSettingsResponse,

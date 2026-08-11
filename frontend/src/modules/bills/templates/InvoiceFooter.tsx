@@ -1,10 +1,7 @@
 type Props = {
-  grandTotal: number;
 };
 
-function InvoiceFooter({
-  grandTotal,
-}: Props) {
+function InvoiceFooter({}: Props) {
   return (
     <div className="invoice-footer">
       <div className="amount-words">

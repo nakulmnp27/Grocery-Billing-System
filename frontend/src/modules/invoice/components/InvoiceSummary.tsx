@@ -29,25 +29,25 @@ function InvoiceSummary({
   }) => (
     <Stack
       direction="row"
-      justifyContent="space-between"
-      alignItems="center"
       sx={{
         py: 1,
+        justifyContent: 'space-between',
+        alignItems: 'center',
       }}
     >
       <Typography
-        fontWeight={
-          bold ? 700 : 400
-        }
+        sx={{
+          fontWeight: bold ? 700 : 400,
+        }}
       >
         {label}
         {'   :  '}
       </Typography>
 
       <Typography
-        fontWeight={
-          bold ? 700 : 500
-        }
+        sx={{
+          fontWeight: bold ? 700 : 500,
+        }}
       >
         ₹{' '}
         {value.toFixed(2)}

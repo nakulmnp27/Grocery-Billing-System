@@ -72,11 +72,7 @@ export type InvoiceSummary = {
   grandTotal: number;
 };
 
-export type InvoiceStatus {
-  DRAFT = 'DRAFT',
-
-  COMPLETED = 'COMPLETED',
-}
+export type InvoiceStatus = 'DRAFT' | 'COMPLETED';
 
 export type CreateInvoice = {
   customerId?: number;
@@ -84,7 +80,7 @@ export type CreateInvoice = {
 //   customerName: string;
 
 //   customerMobile?: string;
-status: InvoiceStatus;
+  status: InvoiceStatus;
   items: {
     productId: number;
 

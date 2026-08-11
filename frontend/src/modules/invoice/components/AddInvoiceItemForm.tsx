@@ -107,66 +107,38 @@ function AddInvoiceItemForm({
           }}
         >
           <Autocomplete
-            value={
-              currentItem.product
-            }
+            value={currentItem.product}
             options={products}
-            getOptionLabel={(
-              option,
-            ) => option.name}
-            isOptionEqualToValue={(
-              option,
-              value,
-            ) =>
+            getOptionLabel={(option) => option.name}
+            isOptionEqualToValue={(option, value) =>
               option.id === value.id
             }
-            onChange={(
-              _,
-              value,
-            ) => {
-              updateCurrentItem(
-                'product',
-                value,
-              );
+            onChange={(_, value) => {
+              updateCurrentItem('product', value);
 
-              updateCurrentItem(
-                'unit',
-                null,
-              );
+              updateCurrentItem('unit', null);
             }}
-            renderOption={(
-              props,
-              option,
-            ) => (
+            renderOption={(props, option) => (
               <li {...props}>
                 <Stack>
-                  <Typography
-                    fontWeight={600}
-                  >
+                  <Typography sx={{ fontWeight: 600 }}>
                     {option.name}
                   </Typography>
 
-                  <Typography
-                    variant="body2"
-                    color="text.secondary"
-                  >
+                  <Typography variant="body2" color="text.secondary">
                     HSN :
                     {' '}
                     {option.hsnCode}
                     {' • '}
                     GST :
                     {' '}
-                    {
-                      option.gstPercentage
-                    }
+                    {option.gstPercentage}
                     %
                   </Typography>
                 </Stack>
               </li>
             )}
-            renderInput={(
-              params,
-            ) => (
+            renderInput={(params) => (
               <TextField
                 {...params}
                 label="Product"
@@ -335,7 +307,9 @@ function AddInvoiceItemForm({
                 </Typography>
 
                 <Typography
-                  fontWeight={600}
+                  sx={{
+                    fontWeight: 600,
+                  }}
                 >
                   ₹
                   {currentCalculation.sellingRate.toFixed(
@@ -366,7 +340,9 @@ function AddInvoiceItemForm({
                 </Typography>
 
                 <Typography
-                  fontWeight={600}
+                  sx={{
+                    fontWeight: 600,
+                  }}
                 >
                   {
                     currentCalculation.gstPercentage
@@ -397,7 +373,9 @@ function AddInvoiceItemForm({
                 </Typography>
 
                 <Typography
-                  fontWeight={600}
+                  sx={{
+                    fontWeight: 600,
+                  }}
                 >
                   ₹
                   {currentCalculation.gstTax.toFixed(
@@ -427,7 +405,9 @@ function AddInvoiceItemForm({
                 </Typography>
 
                 <Typography
-                  fontWeight={600}
+                  sx={{
+                    fontWeight: 600,
+                  }}
                   color="success.main"
                 >
                   ₹
@@ -459,7 +439,9 @@ function AddInvoiceItemForm({
                 </Typography>
 
                 <Typography
-                  fontWeight={600}
+                  sx={{
+                    fontWeight: 600,
+                  }}
                 >
                   ₹
                   {currentCalculation.taxableAmount.toFixed(
@@ -498,7 +480,9 @@ function AddInvoiceItemForm({
 
                 <Typography
                   variant="h6"
-                  fontWeight={700}
+                  sx={{
+                    fontWeight: 700,
+                  }}
                 >
                   ₹
                   {currentCalculation.totalAmount.toFixed(
@@ -513,14 +497,10 @@ function AddInvoiceItemForm({
 
       <Stack
         direction="row"
-        // justifyContent="flex-end"
-        // sx={{
-        //   mt: 4,
-        // }}
-          sx={{
-    display: 'flex',
-    justifyContent: 'center',
-  }}
+        sx={{
+          display: 'flex',
+          justifyContent: 'center',
+        }}
       >
     <Button
     type="submit"

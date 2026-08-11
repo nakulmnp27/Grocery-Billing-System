@@ -40,7 +40,10 @@ import type {
   InvoiceStatus,
 } from '../invoice.types';
 
-import type { Customer } from '../../customers/customers.types';
+import type {
+  CreateCustomer,
+  Customer,
+} from '../../customers/customers.types';
 
 import type { Product } from '../../products/products.types';
 import { createCustomer } from '../../customers/customers.service';
@@ -565,10 +568,7 @@ const createNewCustomer = async (
       try {
         setSaving(true);
 
-        const result =
-          await createInvoice(
-            payload,
-          );
+        await createInvoice(payload);
 
 toast.success(
   status ===
@@ -699,7 +699,6 @@ const selectedUnits =
     updateInvoiceItem,
 
     generateInvoice,
-    currentItem,
 
 updateCurrentItem,
 

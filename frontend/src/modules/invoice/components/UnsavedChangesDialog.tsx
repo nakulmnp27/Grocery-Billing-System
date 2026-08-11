@@ -13,15 +13,12 @@ type Props = {
   onStay: () => void;
 
   onDiscard: () => void;
-
-  onSaveDraft: () => void;
 };
 
 function UnsavedChangesDialog({
   open,
   onStay,
   onDiscard,
-  onSaveDraft,
 }: Props) {
   return (
   <Dialog
@@ -61,12 +58,6 @@ function UnsavedChangesDialog({
         Discard
       </Button>
 
-      {/* <Button
-        variant="contained"
-        onClick={onSaveDraft}
-      >
-        Save Draft
-      </Button> */}
     </DialogActions>
   </Dialog>
 );

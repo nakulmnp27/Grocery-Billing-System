@@ -79,7 +79,9 @@ function CustomerSection({
             >
               <Box>
                 <Typography
-                  fontWeight={600}
+                  sx={{
+                    fontWeight: 600,
+                  }}
                 >
                   {option.name}
                 </Typography>
@@ -127,7 +129,9 @@ function CustomerSection({
           }}
         >
           <Typography
-            fontWeight={600}
+            sx={{
+              fontWeight: 600,
+            }}
           >
             {
               selectedCustomer.name
