@@ -29,8 +29,10 @@ function GstSummary({
       }}
     >
       <Typography
-        fontWeight={700}
-        mb={1}
+        sx={{
+          fontWeight: 700,
+          mb: 1,
+        }}
       >
         GST Summary
       </Typography>

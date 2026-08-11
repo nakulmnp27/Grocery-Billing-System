@@ -10,8 +10,6 @@ import {
 type Props = {
   open: boolean;
 
-  onSaveDraft: () => void;
-
   onDiscard: () => void;
 
   onStay: () => void;
@@ -19,7 +17,6 @@ type Props = {
 
 function ConfirmLeaveDialog({
   open,
-  onSaveDraft,
   onDiscard,
   onStay,
 }: Props) {
@@ -28,7 +25,6 @@ function ConfirmLeaveDialog({
       open={open}
       maxWidth="xs"
       fullWidth
-      disableEscapeKeyDown
     >
       <DialogTitle>
         Unsaved Invoice
@@ -60,12 +56,6 @@ function ConfirmLeaveDialog({
           Discard
         </Button>
 
-        {/* <Button
-          variant="contained"
-          onClick={onSaveDraft}
-        >
-          Save Draft
-        </Button> */}
       </DialogActions>
     </Dialog>
   );

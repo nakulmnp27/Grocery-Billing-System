@@ -10,6 +10,8 @@ import {
   DatePicker,
 } from '@mui/x-date-pickers';
 
+import type { Moment } from 'moment';
+
 import {
   BILL_FILTERS,
 } from '../constants/bill.constants';
@@ -19,9 +21,9 @@ type Props = {
 
   status: string;
 
-  fromDate: Date | null;
+  fromDate: Moment | null;
 
-  toDate: Date | null;
+  toDate: Moment | null;
 
   onSearchChange: (
     value: string,
@@ -32,11 +34,11 @@ type Props = {
   ) => void;
 
   onFromDateChange: (
-    value: Date | null,
+    value: Moment | null,
   ) => void;
 
   onToDateChange: (
-    value: Date | null,
+    value: Moment | null,
   ) => void;
 
   onSearch: () => void;

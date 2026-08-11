@@ -1,5 +1,3 @@
-import toast from 'react-hot-toast';
-
 import BillsFilters from './components/BillsFilters';
 import BillsTable from './components/BillsTable';
 import BillViewDialog from './components/BillViewDialog';
@@ -30,7 +28,6 @@ function BillsPage() {
     closeViewDialog,
 
       internalViewDialogOpen,
-  openInternalCopy,
   closeInternalCopy,
   } = useBills();
 
@@ -56,24 +53,9 @@ function BillsPage() {
         onSearch={loadBills}
       />
 
-      {/* <BillsTable
+      <BillsTable
         bills={bills}
         onView={openViewDialog}
-        onCustomerCopy={() => {
-          toast(
-            'Customer Copy - Coming Soon',
-          );
-        }}
-        onInternalCopy={() => {
-          toast(
-            'Internal Copy - Coming Soon',
-          );
-        }}
-      /> */}
-            <BillsTable
-        bills={bills}
-        onView={openViewDialog}
-        onInternalCopy={openInternalCopy}
       />
 
       <BillViewDialog

@@ -1,8 +1,3 @@
-import {
-  CircularProgress,
-  Typography,
-} from '@mui/material';
-
 import CrudPageHeader from '../../common/components/CrudPageHeader';
 import ConfirmDialog from '../../common/components/ConfirmDialog';
 

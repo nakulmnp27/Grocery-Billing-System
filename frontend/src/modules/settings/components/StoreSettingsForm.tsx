@@ -104,8 +104,10 @@ function StoreSettingsForm({
             <TextField
               fullWidth
               label="Store Name"
-              InputProps={{
-                readOnly: !isEditing,
+              slotProps={{
+                input: {
+                  readOnly: !isEditing,
+                },
               }}
               error={!!errors.storeName}
               helperText={
@@ -122,8 +124,10 @@ function StoreSettingsForm({
             <TextField
               fullWidth
               label="Owner Name"
-              InputProps={{
-                readOnly: !isEditing,
+              slotProps={{
+                input: {
+                  readOnly: !isEditing,
+                },
               }}
               {...register('ownerName')}
             />
@@ -133,8 +137,10 @@ function StoreSettingsForm({
             <TextField
               fullWidth
               label="Phone Number"
-              InputProps={{
-                readOnly: !isEditing,
+              slotProps={{
+                input: {
+                  readOnly: !isEditing,
+                },
               }}
               error={!!errors.phoneNumber}
               helperText={
@@ -156,8 +162,10 @@ function StoreSettingsForm({
             <TextField
               fullWidth
               label="Email"
-              InputProps={{
-                readOnly: !isEditing,
+              slotProps={{
+                input: {
+                  readOnly: !isEditing,
+                },
               }}
               error={!!errors.email}
               helperText={
@@ -178,8 +186,10 @@ function StoreSettingsForm({
             <TextField
               fullWidth
               label="GST Number"
-              InputProps={{
-                readOnly: !isEditing,
+              slotProps={{
+                input: {
+                  readOnly: !isEditing,
+                },
               }}
               {...register('gstNumber')}
             />
@@ -190,8 +200,10 @@ function StoreSettingsForm({
               label="Address"
               multiline
               minRows={3}
-              InputProps={{
-                readOnly: !isEditing,
+              slotProps={{
+                input: {
+                  readOnly: !isEditing,
+                },
               }}
               error={!!errors.address}
               helperText={

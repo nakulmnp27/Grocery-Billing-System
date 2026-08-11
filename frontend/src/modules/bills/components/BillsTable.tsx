@@ -1,5 +1,4 @@
 import VisibilityIcon from '@mui/icons-material/Visibility';
-import DownloadIcon from '@mui/icons-material/Download';
 import InternalInvoiceDownload from './InternalInvoiceDownload';
 
 import {
@@ -25,16 +24,11 @@ type Props = {
   onView: (
     bill: Bill,
   ) => void;
-
-  onInternalCopy: (
-    bill: Bill,
-  ) => void;
 };
 
 function BillsTable({
   bills,
   onView,
-  onInternalCopy,
 }: Props) {
   if (bills.length === 0) {
     return (

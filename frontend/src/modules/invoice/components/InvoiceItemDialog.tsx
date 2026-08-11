@@ -164,8 +164,10 @@ function InvoiceItemDialog({
                 form.product?.name ??
                 ''
               }
-              InputProps={{
-                readOnly: true,
+              slotProps={{
+                input: {
+                  readOnly: true,
+                },
               }}
             />
           </Grid>
@@ -373,7 +375,9 @@ function InvoiceItemDialog({
                   </Typography>
 
                   <Typography
-                    fontWeight={600}
+                    sx={{
+                      fontWeight: 600,
+                    }}
                   >
                     ₹
                     {calculation.sellingRate.toFixed(
@@ -405,7 +409,9 @@ function InvoiceItemDialog({
                   </Typography>
 
                   <Typography
-                    fontWeight={600}
+                    sx={{
+                      fontWeight: 600,
+                    }}
                   >
                     {
                       calculation.gstPercentage
@@ -437,7 +443,9 @@ function InvoiceItemDialog({
                   </Typography>
 
                   <Typography
-                    fontWeight={600}
+                    sx={{
+                      fontWeight: 600,
+                    }}
                   >
                     ₹
                     {calculation.gstTax.toFixed(
@@ -469,7 +477,9 @@ function InvoiceItemDialog({
                   </Typography>
 
                   <Typography
-                    fontWeight={600}
+                    sx={{
+                      fontWeight: 600,
+                    }}
                     color="success.main"
                   >
                     ₹
@@ -502,7 +512,9 @@ function InvoiceItemDialog({
                   </Typography>
 
                   <Typography
-                    fontWeight={600}
+                    sx={{
+                      fontWeight: 600,
+                    }}
                   >
                     ₹
                     {calculation.taxableAmount.toFixed(
@@ -534,7 +546,9 @@ function InvoiceItemDialog({
                   </Typography>
 
                   <Typography
-                    fontWeight={700}
+                    sx={{
+                      fontWeight: 700,
+                    }}
                     color="primary.main"
                   >
                     ₹
