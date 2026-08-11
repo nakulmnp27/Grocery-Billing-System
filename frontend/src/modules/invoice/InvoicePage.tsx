@@ -44,6 +44,8 @@ function InvoicePage() {
 
     selectedUnits,
 
+    editingUnits,
+
     currentCalculation,
 
     invoiceItems,
@@ -219,7 +221,7 @@ useEffect(() => {
         open={editDialogOpen}
         saving={saving}
         item={editingItem}
-        units={selectedUnits}
+        units={editingUnits}
         onClose={
           closeEditDialog
         }

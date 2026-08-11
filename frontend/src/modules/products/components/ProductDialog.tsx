@@ -173,7 +173,9 @@ function ProductDialog({
                 name="gstPercentage"
                 control={control}
                 rules={{
-                  required:
+                  validate: (value) =>
+                    (Number.isFinite(value) &&
+                      value >= 0) ||
                     PRODUCT_VALIDATION.GST_REQUIRED,
                 }}
                 render={({ field }) => (

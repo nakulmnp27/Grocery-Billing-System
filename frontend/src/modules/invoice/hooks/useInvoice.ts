@@ -359,6 +359,10 @@ const createNewCustomer = async (
 };
 
   const addItem = () => {
+    const quantity = Number(
+      currentItem.quantity || 0,
+    );
+
     if (!currentItem.product) {
       toast.error(
         INVOICE_MESSAGES.PRODUCT_REQUIRED,
@@ -375,9 +379,7 @@ const createNewCustomer = async (
       return;
     }
 
-    if (
-      currentItem.quantity <= 0
-    ) {
+    if (quantity <= 0) {
       toast.error(
         INVOICE_MESSAGES.QUANTITY_REQUIRED,
       );
@@ -553,6 +555,27 @@ const selectedUnits =
     );
   }, [currentItem.product]);
 
+  const editingUnits =
+    useMemo(() => {
+      if (!editingItem) {
+        return [];
+      }
+
+      const editingProduct =
+        products.find(
+          (product) =>
+            product.id ===
+            editingItem.productId,
+        );
+
+      return (
+        editingProduct?.productUnits?.map(
+          (productUnit) =>
+            productUnit.unit,
+        ) ?? []
+      );
+    }, [editingItem, products]);
+
   const currentCalculation =
     useMemo(() => {
       if (
@@ -584,6 +607,8 @@ const selectedUnits =
     setCurrentItem,
 
     selectedUnits,
+
+    editingUnits,
 
     currentCalculation,
 

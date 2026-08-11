@@ -30,8 +30,10 @@ export class UnitsRepository {
   async findByName(name: string) {
     return this.prisma.unit.findFirst({
       where: {
-        name,
-        isActive: true,
+        name: {
+          equals: name,
+          mode: 'insensitive',
+        },
       },
     });
   }
@@ -54,6 +56,15 @@ export class UnitsRepository {
       where: { id },
       data: {
         isActive: false,
+      },
+    });
+  }
+
+  async restore(id: number) {
+    return this.prisma.unit.update({
+      where: { id },
+      data: {
+        isActive: true,
       },
     });
   }

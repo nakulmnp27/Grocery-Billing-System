@@ -49,14 +49,28 @@ function AddInvoiceItemForm({
   updateCurrentItem,
   addItem,
 }: Props) {
+  const isDecimalInput = (
+    value: string,
+  ) =>
+    value === '' ||
+    /^\d*\.?\d*$/.test(value);
+
+  const quantityValue = Number(
+    currentItem.quantity || 0,
+  );
+
       const canAddItem =
     useMemo(() => {
       return Boolean(
         currentItem.product &&
           currentItem.unit &&
-          currentItem.quantity > 0,
+          quantityValue > 0,
       );
-    }, [currentItem]);
+    }, [
+      currentItem.product,
+      currentItem.unit,
+      quantityValue,
+    ]);
 
   return (
     <Paper
@@ -223,15 +237,10 @@ function AddInvoiceItemForm({
   onChange={(event) => {
     const value = event.target.value;
 
-    if (
-      value === '' ||
-      /^\d*\.?\d*$/.test(value)
-    ) {
+    if (isDecimalInput(value)) {
       updateCurrentItem(
         'quantity',
-        value === ''
-          ? ''
-          : Number(value),
+        value,
       );
     }
   }}
@@ -252,15 +261,10 @@ function AddInvoiceItemForm({
   onChange={(event) => {
     const value = event.target.value;
 
-    if (
-      value === '' ||
-      /^\d*\.?\d*$/.test(value)
-    ) {
+    if (isDecimalInput(value)) {
       updateCurrentItem(
         'purchaseRate',
-        value === ''
-          ? ''
-          : Number(value),
+        value,
       );
     }
   }}
@@ -282,15 +286,10 @@ function AddInvoiceItemForm({
   onChange={(event) => {
     const value = event.target.value;
 
-    if (
-      value === '' ||
-      /^\d*\.?\d*$/.test(value)
-    ) {
+    if (isDecimalInput(value)) {
       updateCurrentItem(
         'profitPerUnit',
-        value === ''
-          ? ''
-          : Number(value),
+        value,
       );
     }
   }}

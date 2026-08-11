@@ -171,8 +171,8 @@ useEffect(() => {
           await createProduct(data);
 
         setProducts((previous) => [
-          ...previous,
           result.data,
+          ...previous,
         ]);
 
         toast.success(

@@ -3,6 +3,7 @@ import {
   useMemo,
   useState,
 } from 'react';
+
 import {
   Button,
   Dialog,
@@ -23,6 +24,7 @@ import type {
 } from '../invoice.types';
 
 import type { Unit } from '../../units/units.types';
+
 import {
   calculateInvoiceItem,
 } from '../utils/invoice-item.util';
@@ -47,6 +49,15 @@ type Props = {
   ) => void;
 };
 
+const createEmptyForm =
+  (): InvoiceItemDraft => ({
+    product: null,
+    unit: null,
+    quantity: '',
+    purchaseRate: '',
+    profitPerUnit: '',
+  });
+
 function InvoiceItemDialog({
   open,
   item,
@@ -56,55 +67,53 @@ function InvoiceItemDialog({
   onSave,
   onDelete,
 }: Props) {
-      const [form, setForm] =
-    useState<InvoiceItemDraft>({
-      product: null,
+  const [form, setForm] =
+    useState<InvoiceItemDraft>(
+      createEmptyForm(),
+    );
 
-      unit: null,
-
-      quantity: '',
-
-      purchaseRate: '',
-
-      profitPerUnit: '',
-    });
+  const isDecimalInput = (
+    value: string,
+  ) =>
+    value === '' ||
+    /^\d*\.?\d*$/.test(value);
 
   useEffect(() => {
     if (!item) {
+      setForm(createEmptyForm());
       return;
     }
+
+    const selectedUnit =
+      units.find(
+        (unit) =>
+          unit.id === item.unitId,
+      ) ?? {
+        id: item.unitId,
+        name: item.unitName,
+      };
 
     setForm({
       product: {
         id: item.productId,
-
         name: item.productName,
-
         hsnCode: item.hsnCode,
-
         gstPercentage:
           item.gstPercentage,
-
-        units: [],
+        productUnits: [],
       } as any,
-
-      unit: {
-        id: item.unitId,
-
-        name: item.unitName,
-      } as Unit,
-
-      quantity:
-        item.quantity,
-
-      purchaseRate:
+      unit: selectedUnit as Unit,
+      quantity: String(item.quantity),
+      purchaseRate: String(
         item.purchaseRate,
-
-      profitPerUnit:
+      ),
+      profitPerUnit: String(
         item.profitPerUnit,
+      ),
     });
-  }, [item]);
-    const calculation =
+  }, [item, units]);
+
+  const calculation =
     useMemo(() => {
       if (
         !form.product ||
@@ -117,7 +126,8 @@ function InvoiceItemDialog({
         form,
       );
     }, [form]);
-      if (!item) {
+
+  if (!item) {
     return null;
   }
 
@@ -136,14 +146,12 @@ function InvoiceItemDialog({
         Edit Invoice Item
       </DialogTitle>
 
-      <DialogContent
-        dividers
-      >
+      <DialogContent dividers>
         <Grid
           container
           spacing={3}
         >
-                      <Grid
+          <Grid
             size={{
               xs: 12,
               md: 6,
@@ -161,10 +169,11 @@ function InvoiceItemDialog({
               }}
             />
           </Grid>
-                    <Grid
+
+          <Grid
             size={{
               xs: 12,
-              md: 6,
+              md: 3,
             }}
           >
             <TextField
@@ -172,8 +181,7 @@ function InvoiceItemDialog({
               fullWidth
               label="Unit"
               value={
-                form.unit?.id ??
-                ''
+                form.unit?.id ?? ''
               }
               onChange={(
                 event,
@@ -181,260 +189,372 @@ function InvoiceItemDialog({
                 const unit =
                   units.find(
                     (
-                      item,
+                      currentUnit,
                     ) =>
-                      item.id ===
+                      currentUnit.id ===
                       Number(
                         event.target
                           .value,
                       ),
                   ) ?? null;
 
-                setForm({
-                  ...form,
-                  unit,
-                });
+                setForm(
+                  (
+                    previous,
+                  ) => ({
+                    ...previous,
+                    unit,
+                  }),
+                );
               }}
             >
-              {units.map(
-                (unit) => (
-                  <MenuItem
-                    key={unit.id}
-                    value={
-                      unit.id
-                    }
-                  >
-                    {unit.name}
-                  </MenuItem>
-                ),
-              )}
+              {units.map((unit) => (
+                <MenuItem
+                  key={unit.id}
+                  value={unit.id}
+                >
+                  {unit.name}
+                </MenuItem>
+              ))}
             </TextField>
           </Grid>
-                    <Grid
+
+          <Grid
             size={{
               xs: 12,
-              md: 6,
+              md: 3,
             }}
           >
             <TextField
-              select
               fullWidth
-              label="Unit"
+              label="Quantity"
+              type="text"
+              inputMode="decimal"
+              value={form.quantity}
+              onChange={(
+                event,
+              ) => {
+                const value =
+                  event.target.value;
+
+                if (
+                  isDecimalInput(
+                    value,
+                  )
+                ) {
+                  setForm(
+                    (
+                      previous,
+                    ) => ({
+                      ...previous,
+                      quantity: value,
+                    }),
+                  );
+                }
+              }}
+            />
+          </Grid>
+
+          <Grid
+            size={{
+              xs: 12,
+              md: 3,
+            }}
+          >
+            <TextField
+              fullWidth
+              label="Purchase Rate"
+              type="text"
+              inputMode="decimal"
               value={
-                form.unit?.id ??
-                ''
+                form.purchaseRate
               }
               onChange={(
                 event,
               ) => {
-                const unit =
-                  units.find(
-                    (
-                      item,
-                    ) =>
-                      item.id ===
-                      Number(
-                        event.target
-                          .value,
-                      ),
-                  ) ?? null;
+                const value =
+                  event.target.value;
 
-                setForm({
-                  ...form,
-                  unit,
-                });
+                if (
+                  isDecimalInput(
+                    value,
+                  )
+                ) {
+                  setForm(
+                    (
+                      previous,
+                    ) => ({
+                      ...previous,
+                      purchaseRate:
+                        value,
+                    }),
+                  );
+                }
+              }}
+            />
+          </Grid>
+
+          <Grid
+            size={{
+              xs: 12,
+              md: 3,
+            }}
+          >
+            <TextField
+              fullWidth
+              label="Profit / Unit"
+              type="text"
+              inputMode="decimal"
+              value={
+                form.profitPerUnit
+              }
+              onChange={(
+                event,
+              ) => {
+                const value =
+                  event.target.value;
+
+                if (
+                  isDecimalInput(
+                    value,
+                  )
+                ) {
+                  setForm(
+                    (
+                      previous,
+                    ) => ({
+                      ...previous,
+                      profitPerUnit:
+                        value,
+                    }),
+                  );
+                }
+              }}
+            />
+          </Grid>
+        </Grid>
+
+        {calculation && (
+          <>
+            <Typography
+              variant="subtitle1"
+              sx={{
+                mt: 4,
+                mb: 2,
+                fontWeight: 600,
               }}
             >
-              {units.map(
-                (unit) => (
-                  <MenuItem
-                    key={unit.id}
-                    value={
-                      unit.id
-                    }
-                  >
-                    {unit.name}
-                  </MenuItem>
-                ),
-              )}
-            </TextField>
-          </Grid>
-                    {calculation && (
+              Live Calculation
+            </Typography>
+
             <Grid
-              size={12}
+              container
+              spacing={2}
             >
-              <Paper
-                variant="outlined"
-                sx={{
-                  mt: 2,
-                  p: 3,
+              <Grid
+                size={{
+                  xs: 6,
+                  md: 2,
                 }}
               >
-                <Typography
-                  variant="subtitle1"
-                  fontWeight={600}
+                <Paper
+                  variant="outlined"
                   sx={{
-                    mb: 2,
+                    p: 2,
+                    textAlign:
+                      'center',
                   }}
                 >
-                  Live Calculation
-                </Typography>
+                  <Typography
+                    variant="caption"
+                    color="text.secondary"
+                  >
+                    Selling Rate
+                  </Typography>
 
-                <Grid
-                  container
-                  spacing={2}
+                  <Typography
+                    fontWeight={600}
+                  >
+                    ₹
+                    {calculation.sellingRate.toFixed(
+                      2,
+                    )}
+                  </Typography>
+                </Paper>
+              </Grid>
+
+              <Grid
+                size={{
+                  xs: 6,
+                  md: 2,
+                }}
+              >
+                <Paper
+                  variant="outlined"
+                  sx={{
+                    p: 2,
+                    textAlign:
+                      'center',
+                  }}
                 >
-                  <Grid
-                    size={{
-                      xs: 6,
-                      md: 2,
-                    }}
+                  <Typography
+                    variant="caption"
+                    color="text.secondary"
                   >
-                    <Typography
-                      variant="caption"
-                      color="text.secondary"
-                    >
-                      Selling Rate
-                    </Typography>
+                    GST %
+                  </Typography>
 
-                    <Typography
-                      fontWeight={600}
-                    >
-                      ₹
-                      {calculation.sellingRate.toFixed(
-                        2,
-                      )}
-                    </Typography>
-                  </Grid>
-
-                  <Grid
-                    size={{
-                      xs: 6,
-                      md: 2,
-                    }}
+                  <Typography
+                    fontWeight={600}
                   >
-                    <Typography
-                      variant="caption"
-                      color="text.secondary"
-                    >
-                      GST %
-                    </Typography>
+                    {
+                      calculation.gstPercentage
+                    }
+                    %
+                  </Typography>
+                </Paper>
+              </Grid>
 
-                    <Typography
-                      fontWeight={600}
-                    >
-                      {
-                        calculation.gstPercentage
-                      }
-                      %
-                    </Typography>
-                  </Grid>
-
-                  <Grid
-                    size={{
-                      xs: 6,
-                      md: 2,
-                    }}
+              <Grid
+                size={{
+                  xs: 6,
+                  md: 2,
+                }}
+              >
+                <Paper
+                  variant="outlined"
+                  sx={{
+                    p: 2,
+                    textAlign:
+                      'center',
+                  }}
+                >
+                  <Typography
+                    variant="caption"
+                    color="text.secondary"
                   >
-                    <Typography
-                      variant="caption"
-                      color="text.secondary"
-                    >
-                      GST Tax
-                    </Typography>
+                    GST Tax
+                  </Typography>
 
-                    <Typography
-                      fontWeight={600}
-                    >
-                      ₹
-                      {calculation.gstTax.toFixed(
-                        2,
-                      )}
-                    </Typography>
-                  </Grid>
-
-                  <Grid
-                    size={{
-                      xs: 6,
-                      md: 2,
-                    }}
+                  <Typography
+                    fontWeight={600}
                   >
-                    <Typography
-                      variant="caption"
-                      color="text.secondary"
-                    >
-                      Row Profit
-                    </Typography>
+                    ₹
+                    {calculation.gstTax.toFixed(
+                      2,
+                    )}
+                  </Typography>
+                </Paper>
+              </Grid>
 
-                    <Typography
-                      fontWeight={600}
-                      color="success.main"
-                    >
-                      ₹
-                      {calculation.lineProfit.toFixed(
-                        2,
-                      )}
-                    </Typography>
-                  </Grid>
-
-                  <Grid
-                    size={{
-                      xs: 6,
-                      md: 2,
-                    }}
+              <Grid
+                size={{
+                  xs: 6,
+                  md: 2,
+                }}
+              >
+                <Paper
+                  variant="outlined"
+                  sx={{
+                    p: 2,
+                    textAlign:
+                      'center',
+                  }}
+                >
+                  <Typography
+                    variant="caption"
+                    color="text.secondary"
                   >
-                    <Typography
-                      variant="caption"
-                      color="text.secondary"
-                    >
-                      Taxable
-                    </Typography>
+                    Row Profit
+                  </Typography>
 
-                    <Typography
-                      fontWeight={600}
-                    >
-                      ₹
-                      {calculation.taxableAmount.toFixed(
-                        2,
-                      )}
-                    </Typography>
-                  </Grid>
-
-                  <Grid
-                    size={{
-                      xs: 6,
-                      md: 2,
-                    }}
+                  <Typography
+                    fontWeight={600}
+                    color="success.main"
                   >
-                    <Typography
-                      variant="caption"
-                      color="text.secondary"
-                    >
-                      Amount
-                    </Typography>
+                    ₹
+                    {calculation.lineProfit.toFixed(
+                      2,
+                    )}
+                  </Typography>
+                </Paper>
+              </Grid>
 
-                    <Typography
-                      fontWeight={700}
-                      color="primary.main"
-                    >
-                      ₹
-                      {calculation.totalAmount.toFixed(
-                        2,
-                      )}
-                    </Typography>
-                  </Grid>
-                </Grid>
-              </Paper>
+              <Grid
+                size={{
+                  xs: 6,
+                  md: 2,
+                }}
+              >
+                <Paper
+                  variant="outlined"
+                  sx={{
+                    p: 2,
+                    textAlign:
+                      'center',
+                  }}
+                >
+                  <Typography
+                    variant="caption"
+                    color="text.secondary"
+                  >
+                    Taxable
+                  </Typography>
+
+                  <Typography
+                    fontWeight={600}
+                  >
+                    ₹
+                    {calculation.taxableAmount.toFixed(
+                      2,
+                    )}
+                  </Typography>
+                </Paper>
+              </Grid>
+
+              <Grid
+                size={{
+                  xs: 6,
+                  md: 2,
+                }}
+              >
+                <Paper
+                  variant="outlined"
+                  sx={{
+                    p: 2,
+                    textAlign:
+                      'center',
+                  }}
+                >
+                  <Typography
+                    variant="caption"
+                    color="text.secondary"
+                  >
+                    Amount
+                  </Typography>
+
+                  <Typography
+                    fontWeight={700}
+                    color="primary.main"
+                  >
+                    ₹
+                    {calculation.totalAmount.toFixed(
+                      2,
+                    )}
+                  </Typography>
+                </Paper>
+              </Grid>
             </Grid>
-          )}
-                  </Grid>
+          </>
+        )}
       </DialogContent>
 
       <DialogActions
         sx={{
           px: 3,
           py: 2,
-          justifyContent: 'space-between',
+          justifyContent:
+            'space-between',
         }}
       >
         <Button
@@ -465,7 +585,13 @@ function InvoiceItemDialog({
               !calculation
             }
             onClick={() => {
-              if (!calculation) {
+              if (
+                !calculation ||
+                Number(
+                  form.quantity ||
+                    0,
+                ) <= 0
+              ) {
                 return;
               }
 
