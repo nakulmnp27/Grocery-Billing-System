@@ -45,6 +45,50 @@ import type { Customer } from '../../customers/customers.types';
 import type { Product } from '../../products/products.types';
 import { createCustomer } from '../../customers/customers.service';
 
+const createEmptyCurrentItem =
+  (): InvoiceItemDraft => ({
+    product: null,
+    unit: null,
+    quantity: '',
+    purchaseRate: '',
+    profitPerUnit: '',
+  });
+
+const mapDraftInvoiceItems = (
+  draftItems: any[],
+): InvoiceItem[] =>
+  draftItems.map((item: any) => ({
+    id: item.id.toString(),
+    productId: item.productId,
+    productName: item.productName,
+    hsnCode: item.hsnCode,
+    unitId: item.unitId,
+    unitName: item.unitName,
+    quantity: Number(item.quantity),
+    purchaseRate: Number(
+      item.purchaseRate,
+    ),
+    profitPerUnit: Number(
+      item.profitPerUnit,
+    ),
+    sellingRate: Number(
+      item.sellingRate,
+    ),
+    gstPercentage: Number(
+      item.gstPercentage,
+    ),
+    taxableAmount: Number(
+      item.taxableAmount,
+    ),
+    gstTax: Number(item.gstTax),
+    lineProfit: Number(
+      item.lineProfit,
+    ),
+    totalAmount: Number(
+      item.totalAmount,
+    ),
+  }));
+
 function useInvoice() {
   const [loading, setLoading] =
     useState(true);
@@ -68,17 +112,9 @@ function useInvoice() {
   const [
     currentItem,
     setCurrentItem,
-  ] = useState<InvoiceItemDraft>({
-    product: null,
-
-    unit: null,
-
-    quantity: '',
-
-    purchaseRate: '',
-
-    profitPerUnit: '',
-  });
+  ] = useState<InvoiceItemDraft>(
+    createEmptyCurrentItem(),
+  );
 
   const [
     invoiceItems,
@@ -101,6 +137,23 @@ function useInvoice() {
   customerDialogOpen,
   setCustomerDialogOpen,
 ] = useState(false);
+
+  const [
+    customerDraftDialogOpen,
+    setCustomerDraftDialogOpen,
+  ] = useState(false);
+
+  const [
+    pendingCustomer,
+    setPendingCustomer,
+  ] = useState<Customer | null>(
+    null,
+  );
+
+  const [
+    pendingDraftItems,
+    setPendingDraftItems,
+  ] = useState<InvoiceItem[]>([]);
 
   const fetchCustomers =
     useCallback(async () => {
@@ -179,26 +232,52 @@ function useInvoice() {
       [invoiceItems],
     );
       const resetCurrentItem = () => {
-    setCurrentItem({
-      product: null,
-
-      unit: null,
-
-      quantity: '',
-
-      purchaseRate: '',
-
-      profitPerUnit: '',
-    });
+    setCurrentItem(
+      createEmptyCurrentItem(),
+    );
   };
+
+  const hasCurrentItemInput =
+    useMemo(() => {
+      return Boolean(
+        currentItem.product ||
+          currentItem.unit ||
+          currentItem.quantity ||
+          currentItem.purchaseRate ||
+          currentItem.profitPerUnit,
+      );
+    }, [currentItem]);
+
+  const applyDraftSelection = (
+    customer: Customer,
+    loadedItems: InvoiceItem[],
+  ) => {
+    setSelectedCustomer(customer);
+    setInvoiceItems(loadedItems);
+    resetCurrentItem();
+    toast.success(
+      INVOICE_MESSAGES.DRAFT_LOADED,
+    );
+  };
+
+  const clearPendingDraftState =
+    () => {
+      setPendingCustomer(null);
+      setPendingDraftItems([]);
+      setCustomerDraftDialogOpen(
+        false,
+      );
+    };
 
   const hasUnsavedChanges =
   useMemo(() => {
     return (
-      invoiceItems.length > 0
+      invoiceItems.length > 0 ||
+      hasCurrentItemInput
     );
   }, [
     invoiceItems,
+    hasCurrentItemInput,
   ]);
 
   useUnsavedChanges({
@@ -209,15 +288,16 @@ function useInvoice() {
   async (
     customer: Customer | null,
   ) => {
-    setSelectedCustomer(
-      customer,
-    );
-
     if (!customer) {
-      setInvoiceItems([]);
+      clearPendingDraftState();
+      setSelectedCustomer(null);
+      return;
+    }
 
-      resetCurrentItem();
-
+    if (
+      selectedCustomer?.id ===
+      customer.id
+    ) {
       return;
     }
 
@@ -228,80 +308,63 @@ function useInvoice() {
         );
 
       if (!result.data) {
-        setInvoiceItems([]);
-
-        resetCurrentItem();
-
+        clearPendingDraftState();
+        setSelectedCustomer(customer);
         return;
       }
 
       const loadedItems =
-  result.data.invoiceItems.map(
-    (item: any) => ({
-      id: item.id.toString(),
+        mapDraftInvoiceItems(
+          result.data.invoiceItems,
+        );
 
-      productId: item.productId,
+      if (
+        invoiceItems.length === 0 &&
+        !hasCurrentItemInput
+      ) {
+        clearPendingDraftState();
+        applyDraftSelection(
+          customer,
+          loadedItems,
+        );
+        return;
+      }
 
-      productName: item.productName,
-
-      hsnCode: item.hsnCode,
-
-      unitId: item.unitId,
-
-      unitName: item.unitName,
-
-      quantity: Number(
-        item.quantity,
-      ),
-
-      purchaseRate: Number(
-        item.purchaseRate,
-      ),
-
-      profitPerUnit: Number(
-        item.profitPerUnit,
-      ),
-
-      sellingRate: Number(
-        item.sellingRate,
-      ),
-
-      gstPercentage: Number(
-        item.gstPercentage,
-      ),
-
-      taxableAmount: Number(
-        item.taxableAmount,
-      ),
-
-      gstTax: Number(
-        item.gstTax,
-      ),
-
-      lineProfit: Number(
-        item.lineProfit,
-      ),
-
-      totalAmount: Number(
-        item.totalAmount,
-      ),
-    }),
-  );
-
-setInvoiceItems(
-  loadedItems,
-);
-
-
-resetCurrentItem();
-
-toast.success(
-  INVOICE_MESSAGES.DRAFT_LOADED,
-);
+      setPendingCustomer(customer);
+      setPendingDraftItems(
+        loadedItems,
+      );
+      setCustomerDraftDialogOpen(
+        true,
+      );
     } catch (error) {
       console.error(error);
     }
   };
+
+  const keepCurrentInvoiceItems =
+    () => {
+      if (pendingCustomer) {
+        setSelectedCustomer(
+          pendingCustomer,
+        );
+      }
+
+      clearPendingDraftState();
+    };
+
+  const loadPendingDraft =
+    () => {
+      if (!pendingCustomer) {
+        return;
+      }
+
+      applyDraftSelection(
+        pendingCustomer,
+        pendingDraftItems,
+      );
+      clearPendingDraftState();
+    };
 
   const updateCurrentItem = (
   field: keyof InvoiceItemDraft,
@@ -508,11 +571,10 @@ const createNewCustomer = async (
           );
 
 toast.success(
-  result?.message ??
-    (status ===
+  status ===
     INVOICE_STATUS.DRAFT
-      ? INVOICE_MESSAGES.DRAFT_SUCCESS
-      : INVOICE_MESSAGES.CREATE_SUCCESS),
+    ? INVOICE_MESSAGES.DRAFT_SUCCESS
+    : INVOICE_MESSAGES.CREATE_SUCCESS,
 );
 
         setSelectedCustomer(
@@ -614,6 +676,10 @@ const selectedUnits =
 
     invoiceItems,
 
+    customerDraftDialogOpen,
+
+    pendingCustomer,
+
     gstSummary,
 
     invoiceSummary,
@@ -644,6 +710,12 @@ updateCurrentItem,
   closeCustomerDialog,
 
   createNewCustomer,
+
+  keepCurrentInvoiceItems,
+
+  loadPendingDraft,
+
+  clearPendingDraftState,
 
     saveDraft,
 

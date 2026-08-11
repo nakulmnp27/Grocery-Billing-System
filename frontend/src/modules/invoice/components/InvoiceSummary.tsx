@@ -41,6 +41,7 @@ function InvoiceSummary({
         }
       >
         {label}
+        {'   :  '}
       </Typography>
 
       <Typography
@@ -48,7 +49,7 @@ function InvoiceSummary({
           bold ? 700 : 500
         }
       >
-        ₹
+        ₹{' '}
         {value.toFixed(2)}
       </Typography>
     </Stack>

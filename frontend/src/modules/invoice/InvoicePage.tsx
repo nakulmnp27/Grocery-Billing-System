@@ -18,6 +18,7 @@ import InvoiceItemDialog from './components/InvoiceItemDialog';
 import GstSummary from './components/GstSummary';
 
 import InvoiceSummary from './components/InvoiceSummary';
+import CustomerDraftDialog from './components/CustomerDraftDialog';
 
 import useInvoice from './hooks/useInvoice';
 import CustomerDialog from '../customers/components/CustomerDialog';
@@ -72,11 +73,21 @@ function InvoicePage() {
 
       customerDialogOpen,
 
+  customerDraftDialogOpen,
+
+  pendingCustomer,
+
   openCustomerDialog,
 
   closeCustomerDialog,
 
   createNewCustomer,
+
+  keepCurrentInvoiceItems,
+
+  loadPendingDraft,
+
+  clearPendingDraftState,
    saveDraft,
    handleCustomerChange,
   } = useInvoice();
@@ -128,6 +139,20 @@ useEffect(() => {
   saving={saving}
   onClose={closeCustomerDialog}
   onSave={createNewCustomer}
+/>
+
+<CustomerDraftDialog
+  open={customerDraftDialogOpen}
+  customerName={
+    pendingCustomer?.name ?? ''
+  }
+  onCancel={
+    clearPendingDraftState
+  }
+  onKeepCurrent={
+    keepCurrentInvoiceItems
+  }
+  onLoadDraft={loadPendingDraft}
 />
 
       <AddInvoiceItemForm
