@@ -42,7 +42,19 @@ export class UnitsService {
     );
 
     if (existingUnit) {
-      throw new ConflictException(unitMessages.alreadyExists);
+      if (existingUnit.isActive) {
+        throw new ConflictException(unitMessages.alreadyExists);
+      }
+
+      const restoredUnit = await this.unitsRepository.restore(
+        existingUnit.id,
+      );
+
+      return {
+        success: true,
+        message: unitMessages.created,
+        data: restoredUnit,
+      };
     }
 
     const unit = await this.unitsRepository.create(createUnitDto);

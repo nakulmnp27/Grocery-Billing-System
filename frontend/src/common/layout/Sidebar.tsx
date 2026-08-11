@@ -13,7 +13,11 @@ import { NavLink } from 'react-router-dom';
 
 import sidebarItems from './sidebarItems';
 
-function Sidebar() {
+type SidebarProps = {
+  onNavigate?: () => void;
+};
+
+function Sidebar({ onNavigate }: SidebarProps) {
   return (
     <>
       <Toolbar>
@@ -53,6 +57,7 @@ function Sidebar() {
               key={item.id}
               component={NavLink}
               to={item.path}
+              onClick={onNavigate}
               sx={{
                 borderRadius: 3,
                 mb: 0.5,

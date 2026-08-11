@@ -89,7 +89,7 @@ function ProductsTable({
                   {product?.productUnits?.map((unit) => (
                     <Chip
                       key={unit.id}
-                      label={unit.name}
+                      label={unit.unit.name}
                       size="small"
                       variant="outlined"
                     />

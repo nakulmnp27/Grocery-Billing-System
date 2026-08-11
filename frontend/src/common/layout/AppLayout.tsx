@@ -63,7 +63,7 @@ function AppLayout() {
               },
             }}
           >
-            <Sidebar />
+            <Sidebar onNavigate={() => setMobileOpen(false)} />
           </Drawer>
 
           <Drawer

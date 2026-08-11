@@ -11,6 +11,14 @@ import type {
   UpdateProduct,
 } from './products.types';
 
+const normalizeProduct = <T extends {
+  gstPercentage: number | string;
+  productUnits?: unknown[];
+}>(product: T) => ({
+  ...product,
+  gstPercentage: Number(product.gstPercentage),
+});
+
 export const getProducts = async () => {
   const response = await axiosInstance.get<ProductsResponse>(
     PRODUCT_API.GET,
@@ -21,7 +29,7 @@ export const getProducts = async () => {
   return {
     ...data,
     data: data.data.map((product) => ({
-      ...product,
+      ...normalizeProduct(product),
       units:
         product.productUnits?.map(
           (item) => item.unit,
@@ -40,7 +48,10 @@ export const createProduct =
         data,
       );
 
-    return response.data;
+    return {
+      ...response.data,
+      data: normalizeProduct(response.data.data),
+    };
   };
 
 export const updateProduct =
@@ -54,7 +65,10 @@ export const updateProduct =
         data,
       );
 
-    return response.data;
+    return {
+      ...response.data,
+      data: normalizeProduct(response.data.data),
+    };
   };
 
 export const deleteProduct =

@@ -9,9 +9,9 @@ export type InvoiceItemDraft = {
 
   unit: Unit | null;
 
-  purchaseRate: number | '';
-  profitPerUnit: number | '';
-  quantity: number | '';
+  purchaseRate: string;
+  profitPerUnit: string;
+  quantity: string;
 };
 
 export type InvoiceItem = {

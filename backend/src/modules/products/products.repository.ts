@@ -98,39 +98,32 @@ export class ProductsRepository {
     id: number,
     updateProductDto: UpdateProductDto,
   ) {
-    return this.prisma.$transaction(async (tx) => {
-      await tx.productUnit.deleteMany({
-        where: {
-          productId: id,
-        },
-      });
+    return this.prisma.product.update({
+      where: {
+        id,
+      },
+      data: {
+        name: updateProductDto.name,
+        hsnCode: updateProductDto.hsnCode,
+        gstPercentage:
+          updateProductDto.gstPercentage,
 
-      return tx.product.update({
-        where: {
-          id,
+        productUnits: {
+          deleteMany: {},
+          create: updateProductDto.unitIds.map(
+            (unitId) => ({
+              unitId,
+            }),
+          ),
         },
-        data: {
-          name: updateProductDto.name,
-          hsnCode: updateProductDto.hsnCode,
-          gstPercentage:
-            updateProductDto.gstPercentage,
-
-          productUnits: {
-            create: updateProductDto.unitIds.map(
-              (unitId) => ({
-                unitId,
-              }),
-            ),
+      },
+      include: {
+        productUnits: {
+          include: {
+            unit: true,
           },
         },
-        include: {
-          productUnits: {
-            include: {
-              unit: true,
-            },
-          },
-        },
-      });
+      },
     });
   }
 
