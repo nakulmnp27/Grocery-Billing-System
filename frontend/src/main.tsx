@@ -4,6 +4,10 @@ import ReactDOM from 'react-dom/client';
 import '@fontsource/roboto';
 
 import { CssBaseline, ThemeProvider } from '@mui/material';
+import {
+  LocalizationProvider,
+} from '@mui/x-date-pickers';
+import { AdapterMoment } from '@mui/x-date-pickers/AdapterMoment';
 
 import theme  from './common/theme/theme';
 
@@ -15,8 +19,10 @@ ReactDOM.createRoot(
 ).render(
   <React.StrictMode>
     <ThemeProvider theme={theme}>
-      <CssBaseline />
-      <App />
+      <LocalizationProvider dateAdapter={AdapterMoment}>
+        <CssBaseline />
+        <App />
+      </LocalizationProvider>
     </ThemeProvider>
   </React.StrictMode>,
 );

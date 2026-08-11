@@ -4,6 +4,7 @@ import {
   IsNotEmpty,
   IsNumber,
   IsPositive,
+  Min,
   IsString,
 } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
@@ -27,7 +28,7 @@ export class UpdateProductDto {
     example: 5,
   })
   @IsNumber()
-  @IsPositive()
+  @Min(0)
   gstPercentage: number;
 
   @ApiProperty({

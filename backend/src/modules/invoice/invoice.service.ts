@@ -7,7 +7,7 @@ import { InvoiceRepository } from './invoice.repository';
 import { InvoiceCalculationService } from './invoice-calculation.service';
 
 import { CreateInvoiceDto } from './dto/create-invoice.dto';
-
+import { GetInvoicesDto } from './dto/get-invoices.dto';
 import { invoiceMessages } from './constants/invoice.constant';
 import {
   invoiceStatus,
@@ -40,9 +40,9 @@ export class InvoiceService {
     private readonly invoiceCalculationService: InvoiceCalculationService,
   ) {}
 
-  async findAll() {
+  async findAll(query: GetInvoicesDto) {
     const invoices =
-      await this.invoiceRepository.findAll();
+      await this.invoiceRepository.findAll(query);
 
     return {
       success: true,
@@ -88,35 +88,68 @@ export class InvoiceService {
       customerMobile = customer.mobile;
     }
 
+    // const productIds = createInvoiceDto.items.map(
+    //   (item) => item.productId,
+    // );
+
+    // const unitIds = createInvoiceDto.items.map(
+    //   (item) => item.unitId,
+    // );
+
+    // const products =
+    //   await this.invoiceRepository.findProductsByIds(
+    //     productIds,
+    //   );
+
+    // if (products.length !== productIds.length) {
+    //   throw new NotFoundException(
+    //     invoiceMessages.productNotFound,
+    //   );
+    // }
+
+    // const units =
+    //   await this.invoiceRepository.findUnitsByIds(
+    //     unitIds,
+    //   );
+
+    // if (units.length !== unitIds.length) {
+    //   throw new NotFoundException(
+    //     invoiceMessages.unitNotFound,
+    //   );
+    // }
     const productIds = createInvoiceDto.items.map(
-      (item) => item.productId,
-    );
+  (item) => item.productId,
+);
 
-    const unitIds = createInvoiceDto.items.map(
+const unitIds = [
+  ...new Set(
+    createInvoiceDto.items.map(
       (item) => item.unitId,
-    );
+    ),
+  ),
+];
 
-    const products =
-      await this.invoiceRepository.findProductsByIds(
-        productIds,
-      );
+const products =
+  await this.invoiceRepository.findProductsByIds(
+    productIds,
+  );
 
-    if (products.length !== productIds.length) {
-      throw new NotFoundException(
-        invoiceMessages.productNotFound,
-      );
-    }
+if (products.length !== productIds.length) {
+  throw new NotFoundException(
+    invoiceMessages.productNotFound,
+  );
+}
 
-    const units =
-      await this.invoiceRepository.findUnitsByIds(
-        unitIds,
-      );
+const units =
+  await this.invoiceRepository.findUnitsByIds(
+    unitIds,
+  );
 
-    if (units.length !== unitIds.length) {
-      throw new NotFoundException(
-        invoiceMessages.unitNotFound,
-      );
-    }
+if (units.length !== unitIds.length) {
+  throw new NotFoundException(
+    invoiceMessages.unitNotFound,
+  );
+}
 
     const productUnitMappings =
       await this.invoiceRepository.findProductUnits(
