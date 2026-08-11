@@ -24,13 +24,15 @@ import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  app.enableCors({
-      origin: [
+app.enableCors({
+  origin: [
     'http://localhost:5173',
     'http://10.38.95.147:5173',
+    'https://grocery-billing-system-spgg-olive.vercel.app',
+    'https://grocery-billing-system-spgg-2qqb8r7-ni-nakulmnps-projects.vercel.app',
   ],
-    credentials: true,
-  });
+  credentials: true,
+});
 
   app.useGlobalPipes(
     new ValidationPipe({
