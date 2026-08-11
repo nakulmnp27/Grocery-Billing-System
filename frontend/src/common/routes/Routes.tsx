@@ -1,9 +1,10 @@
 import {
   createBrowserRouter,
-  Navigate,
 } from 'react-router-dom';
 
 import AppLayout from '../layout/AppLayout';
+
+import StartupPage from '../components/StartupPage';
 
 import BillsPage from '../../modules/bills/BillsPage';
 import CustomersPage from '../../modules/customers/CustomersPage';
@@ -16,12 +17,7 @@ const router =
   createBrowserRouter([
     {
       path: '/',
-      element: (
-        <Navigate
-          to="/settings"
-          replace
-        />
-      ),
+      element: <StartupPage />,
     },
     {
       element: <AppLayout />,
