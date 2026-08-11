@@ -105,6 +105,9 @@ function StoreSettingsForm({
               fullWidth
               label="Store Name"
               slotProps={{
+                inputLabel: {
+                  shrink: true,
+                },
                 input: {
                   readOnly: !isEditing,
                 },
@@ -125,6 +128,9 @@ function StoreSettingsForm({
               fullWidth
               label="Owner Name"
               slotProps={{
+                inputLabel: {
+                  shrink: true,
+                },
                 input: {
                   readOnly: !isEditing,
                 },
@@ -138,6 +144,9 @@ function StoreSettingsForm({
               fullWidth
               label="Phone Number"
               slotProps={{
+                inputLabel: {
+                  shrink: true,
+                },
                 input: {
                   readOnly: !isEditing,
                 },
@@ -163,6 +172,9 @@ function StoreSettingsForm({
               fullWidth
               label="Email"
               slotProps={{
+                inputLabel: {
+                  shrink: true,
+                },
                 input: {
                   readOnly: !isEditing,
                 },
@@ -187,6 +199,9 @@ function StoreSettingsForm({
               fullWidth
               label="GST Number"
               slotProps={{
+                inputLabel: {
+                  shrink: true,
+                },
                 input: {
                   readOnly: !isEditing,
                 },
@@ -201,6 +216,9 @@ function StoreSettingsForm({
               multiline
               minRows={3}
               slotProps={{
+                inputLabel: {
+                  shrink: true,
+                },
                 input: {
                   readOnly: !isEditing,
                 },
