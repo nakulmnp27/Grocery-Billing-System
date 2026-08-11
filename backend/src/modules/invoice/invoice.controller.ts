@@ -5,6 +5,7 @@ import {
   Param,
   ParseIntPipe,
   Post,
+  Query,
 } from '@nestjs/common';
 import {
   ApiBody,
@@ -15,6 +16,7 @@ import {
 
 import { InvoiceService } from './invoice.service';
 import { CreateInvoiceDto } from './dto/create-invoice.dto';
+import { GetInvoicesDto } from './dto/get-invoices.dto';
 
 @ApiTags('Invoices')
 @Controller('invoices')
@@ -31,22 +33,27 @@ export class InvoiceController {
     status: 200,
     description: 'Invoices fetched successfully.',
   })
-  findAll() {
-    return this.invoiceService.findAll();
+  findAll(
+    @Query()
+    query: GetInvoicesDto,
+  ) {
+    return this.invoiceService.findAll(
+      query,
+    );
   }
 
   @Get('draft/:customerId')
-findDraftByCustomerId(
-  @Param(
-    'customerId',
-    ParseIntPipe,
-  )
-  customerId: number,
-) {
-  return this.invoiceService.findDraftByCustomerId(
-    customerId,
-  );
-}
+  findDraftByCustomerId(
+    @Param(
+      'customerId',
+      ParseIntPipe,
+    )
+    customerId: number,
+  ) {
+    return this.invoiceService.findDraftByCustomerId(
+      customerId,
+    );
+  }
 
   @Get(':id')
   @ApiOperation({

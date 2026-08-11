@@ -4,6 +4,7 @@ import { PrismaService } from 'src/prisma/prisma.service';
 import { CreateInvoiceDto } from './dto/create-invoice.dto';
 import { InvoiceItemData } from './invoice-item.interface';
 import { invoiceCalculationKeys, invoiceStatus } from './constants/invoice.constant';
+import { GetInvoicesDto } from './dto/get-invoices.dto';
 
 @Injectable()
 export class InvoiceRepository {
@@ -11,16 +12,82 @@ export class InvoiceRepository {
     private readonly prisma: PrismaService,
   ) {}
 
-  async findAll() {
-    return this.prisma.invoice.findMany({
+async findAll(
+  query: GetInvoicesDto,
+) {
+  const where: any = {};
+
+  if (query.status) {
+    where.status =
+      query.status;
+  }
+
+  if (query.search) {
+    where.OR = [
+      {
+        invoiceNumber: {
+          contains:
+            query.search,
+          mode:
+            'insensitive',
+        },
+      },
+      {
+        customerName: {
+          contains:
+            query.search,
+          mode:
+            'insensitive',
+        },
+      },
+    ];
+  }
+
+  if (
+    query.fromDate ||
+    query.toDate
+  ) {
+    where.createdAt = {};
+
+    if (query.fromDate) {
+      where.createdAt.gte =
+        new Date(
+          query.fromDate,
+        );
+    }
+
+    if (query.toDate) {
+      const toDate =
+        new Date(
+          query.toDate,
+        );
+
+      toDate.setHours(
+        23,
+        59,
+        59,
+        999,
+      );
+
+      where.createdAt.lte =
+        toDate;
+    }
+  }
+
+  return this.prisma.invoice.findMany(
+    {
+      where,
+
       include: {
         invoiceItems: true,
       },
+
       orderBy: {
         id: 'desc',
       },
-    });
-  }
+    },
+  );
+}
 
   async findById(id: number) {
     return this.prisma.invoice.findUnique({

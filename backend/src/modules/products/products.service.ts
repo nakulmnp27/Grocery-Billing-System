@@ -82,60 +82,65 @@ export class ProductsService {
       data: product,
     };
   }
-
   async update(
-    id: number,
-    updateProductDto: UpdateProductDto,
-  ) {
-    const existingProduct =
-      await this.productsRepository.findById(id);
+  id: number,
+  updateProductDto: UpdateProductDto,
+) {
+  const existingProduct =
+    await this.productsRepository.findById(id);
 
-    if (!existingProduct) {
-      throw new NotFoundException(
-        productMessages.notFound,
-      );
-    }
-
-    const duplicateProduct =
-      await this.productsRepository.findByName(
-        updateProductDto.name,
-      );
-
-    if (
-      duplicateProduct &&
-      duplicateProduct.id !== id
-    ) {
-      throw new ConflictException(
-        productMessages.alreadyExists,
-      );
-    }
-
-    const units =
-      await this.productsRepository.findUnitsByIds(
-        updateProductDto.unitIds,
-      );
-
-    if (
-      units.length !==
-      updateProductDto.unitIds.length
-    ) {
-      throw new NotFoundException(
-        productMessages.invalidUnit,
-      );
-    }
-
-    const product =
-      await this.productsRepository.update(
-        id,
-        updateProductDto,
-      );
-
-    return {
-      success: true,
-      message: productMessages.updated,
-      data: product,
-    };
+  if (!existingProduct) {
+    throw new NotFoundException(
+      productMessages.notFound,
+    );
   }
+
+  const duplicateProduct =
+    await this.productsRepository.findByName(
+      updateProductDto.name,
+    );
+
+  if (
+    duplicateProduct &&
+    duplicateProduct.id !== id
+  ) {
+    throw new ConflictException(
+      productMessages.alreadyExists,
+    );
+  }
+
+  const unitIds = [
+    ...new Set(
+      updateProductDto.unitIds,
+    ),
+  ];
+
+  const units =
+    await this.productsRepository.findUnitsByIds(
+      unitIds,
+    );
+
+  if (units.length !== unitIds.length) {
+    throw new NotFoundException(
+      productMessages.invalidUnit,
+    );
+  }
+
+  const product =
+    await this.productsRepository.update(
+      id,
+      {
+        ...updateProductDto,
+        unitIds,
+      },
+    );
+
+  return {
+    success: true,
+    message: productMessages.updated,
+    data: product,
+  };
+}
 
   async delete(id: number) {
     const product =

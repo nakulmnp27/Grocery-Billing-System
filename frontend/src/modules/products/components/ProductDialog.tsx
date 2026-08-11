@@ -64,7 +64,7 @@ const getDefaultValues = (
 
   unitIds:
     product?.productUnits?.map(
-      (unit) => unit.id,
+      (unit) => unit.unitId,
     ) ?? [],
 });
 
@@ -189,6 +189,12 @@ function ProductDialog({
 
                     <Select
                       {...field}
+                      value={field.value}
+                      onChange={(event) =>
+                        field.onChange(
+                          Number(event.target.value),
+                        )
+                      }
                       label="GST"
                     >
                       {GST_OPTIONS.map(

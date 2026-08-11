@@ -4,6 +4,7 @@ import {
   IsInt,
   IsOptional,
   IsPositive,
+  Min,
   ValidateNested,
   IsEnum
 } from 'class-validator';
@@ -21,7 +22,7 @@ export class CreateInvoiceDto {
   })
   @IsOptional()
   @IsInt()
-  @IsPositive()
+  @Min(0)
   customerId?: number;
 
   @ApiProperty({
