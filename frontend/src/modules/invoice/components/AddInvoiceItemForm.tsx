@@ -116,7 +116,17 @@ function AddInvoiceItemForm({
             onChange={(_, value) => {
               updateCurrentItem('product', value);
 
-              updateCurrentItem('unit', null);
+              const nextUnits =
+                value?.productUnits?.map(
+                  (productUnit) => productUnit.unit,
+                ) ?? [];
+
+              updateCurrentItem(
+                'unit',
+                nextUnits.length === 1
+                  ? nextUnits[0]
+                  : null,
+              );
             }}
             renderOption={(props, option) => (
               <li {...props}>
@@ -313,7 +323,7 @@ function AddInvoiceItemForm({
                 >
                   ₹
                   {currentCalculation.sellingRate.toFixed(
-                    2,
+                    3,
                   )}
                 </Typography>
               </Paper>
@@ -379,7 +389,7 @@ function AddInvoiceItemForm({
                 >
                   ₹
                   {currentCalculation.gstTax.toFixed(
-                    2,
+                    3,
                   )}
                 </Typography>
               </Paper>
@@ -412,40 +422,7 @@ function AddInvoiceItemForm({
                 >
                   ₹
                   {currentCalculation.lineProfit.toFixed(
-                    2,
-                  )}
-                </Typography>
-              </Paper>
-            </Grid>
-
-            <Grid
-              size={{
-                xs: 6,
-                md: 2,
-              }}
-            >
-              <Paper
-                variant="outlined"
-                sx={{
-                  p: 2,
-                  textAlign: 'center',
-                }}
-              >
-                <Typography
-                  variant="caption"
-                  color="text.secondary"
-                >
-                  Taxable
-                </Typography>
-
-                <Typography
-                  sx={{
-                    fontWeight: 600,
-                  }}
-                >
-                  ₹
-                  {currentCalculation.taxableAmount.toFixed(
-                    2,
+                    3,
                   )}
                 </Typography>
               </Paper>
@@ -486,7 +463,7 @@ function AddInvoiceItemForm({
                 >
                   ₹
                   {currentCalculation.totalAmount.toFixed(
-                    2,
+                    3,
                   )}
                 </Typography>
               </Paper>

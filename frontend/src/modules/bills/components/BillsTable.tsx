@@ -124,7 +124,7 @@ function BillsTable({
                   ₹
                   {Number(
                     bill.grandTotal,
-                  ).toFixed(2)}
+                  ).toFixed(3)}
                 </TableCell>
 
                 <TableCell

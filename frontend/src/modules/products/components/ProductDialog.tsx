@@ -87,11 +87,13 @@ function ProductDialog({
   });
 
   useEffect(() => {
-    reset(getDefaultValues(product));
-  }, [product, reset]);
+    if (open) {
+      reset(getDefaultValues(product));
+    }
+  }, [open, product, reset]);
 
   const handleClose = () => {
-    reset(getDefaultValues(product));
+    reset(getDefaultValues(null));
     onClose();
   };
 

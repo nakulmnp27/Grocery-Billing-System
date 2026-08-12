@@ -60,11 +60,13 @@ function CustomerDialog({
   });
 
   useEffect(() => {
-    reset(getDefaultValues(customer));
-  }, [customer, reset]);
+    if (open) {
+      reset(getDefaultValues(customer));
+    }
+  }, [open, customer, reset]);
 
   const handleClose = () => {
-    reset(getDefaultValues(customer));
+    reset(getDefaultValues(null));
     onClose();
   };
 

@@ -20,7 +20,7 @@ function InternalInvoiceTemplate({
   const formatAmount = (
     value: number | string,
   ) => {
-    return Number(value).toFixed(2);
+    return Number(value).toFixed(3);
   };
 
   return (
@@ -280,15 +280,15 @@ function InternalInvoiceTemplate({
                       </td>
 
                       <td>
-                        {gross.toFixed(2)}
+                        {gross.toFixed(3)}
                       </td>
 
                       <td>
-                        {(gst / 2).toFixed(2)}
+                        {(gst / 2).toFixed(3)}
                       </td>
 
                       <td>
-                        {(gst / 2).toFixed(2)}
+                        {(gst / 2).toFixed(3)}
                       </td>
                     </tr>
                   );
@@ -330,7 +330,7 @@ function InternalInvoiceTemplate({
               ₹
               {(
                 Number(invoice.totalGst) / 2
-              ).toFixed(2)}
+              ).toFixed(3)}
             </strong>
           </div>
 
@@ -343,7 +343,7 @@ function InternalInvoiceTemplate({
               ₹
               {(
                 Number(invoice.totalGst) / 2
-              ).toFixed(2)}
+              ).toFixed(3)}
             </strong>
           </div>
 
@@ -353,7 +353,7 @@ function InternalInvoiceTemplate({
             </span>
 
             <strong>
-              ₹0.00
+              ₹0.000
             </strong>
           </div>
 

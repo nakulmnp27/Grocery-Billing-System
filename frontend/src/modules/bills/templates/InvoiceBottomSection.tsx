@@ -62,28 +62,28 @@ function InvoiceBottomSection({
                   <td className="text-right">
                     ₹
                     {row.taxableAmount.toFixed(
-                      2,
+                      3,
                     )}
                   </td>
 
                   <td className="text-right">
                     ₹
                     {row.cgst.toFixed(
-                      2,
+                      3,
                     )}
                   </td>
 
                   <td className="text-right">
                     ₹
                     {row.sgst.toFixed(
-                      2,
+                      3,
                     )}
                   </td>
 
                   <td className="text-right">
                     ₹
                     {row.totalTax.toFixed(
-                      2,
+                      3,
                     )}
                   </td>
                 </tr>
@@ -104,7 +104,7 @@ function InvoiceBottomSection({
               <td className="text-right">
                 ₹
                 {subTotal.toFixed(
-                  2,
+                  3,
                 )}
               </td>
             </tr>
@@ -117,7 +117,7 @@ function InvoiceBottomSection({
               <td className="text-right">
                 ₹
                 {totalGst.toFixed(
-                  2,
+                  3,
                 )}
               </td>
             </tr>
@@ -128,7 +128,7 @@ function InvoiceBottomSection({
               </td>
 
               <td className="text-right">
-                ₹0.00
+                ₹0.000
               </td>
             </tr>
 
@@ -140,7 +140,7 @@ function InvoiceBottomSection({
               <td className="text-right text-bold">
                 ₹
                 {grandTotal.toFixed(
-                  2,
+                  3,
                 )}
               </td>
             </tr>

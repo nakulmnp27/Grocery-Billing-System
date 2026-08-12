@@ -75,21 +75,21 @@ function GstSummary({
                 <TableCell align="right">
                   ₹
                   {row.gross.toFixed(
-                    2,
+                    3,
                   )}
                 </TableCell>
 
                 <TableCell align="right">
                   ₹
                   {row.cgst.toFixed(
-                    2,
+                    3,
                   )}
                 </TableCell>
 
                 <TableCell align="right">
                   ₹
                   {row.sgst.toFixed(
-                    2,
+                    3,
                   )}
                 </TableCell>
               </TableRow>

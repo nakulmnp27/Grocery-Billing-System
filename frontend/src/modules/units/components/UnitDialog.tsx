@@ -51,11 +51,13 @@ function UnitDialog({
   });
 
   useEffect(() => {
-    reset(getDefaultValues(unit));
-  }, [unit, reset]);
+    if (open) {
+      reset(getDefaultValues(unit));
+    }
+  }, [open, unit, reset]);
 
   const handleClose = () => {
-    reset(getDefaultValues(unit));
+    reset(getDefaultValues(null));
     onClose();
   };
 

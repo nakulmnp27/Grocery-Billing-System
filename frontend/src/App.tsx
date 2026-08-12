@@ -13,6 +13,9 @@ function App() {
       <Toaster
         position="top-right"
         reverseOrder={false}
+        toastOptions={{
+          duration: 7000,
+        }}
       />
     </>
   );

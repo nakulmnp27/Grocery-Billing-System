@@ -88,10 +88,13 @@ function InvoiceItemDialog({
       units.find(
         (unit) =>
           unit.id === item.unitId,
-      ) ?? {
-        id: item.unitId,
-        name: item.unitName,
-      };
+      ) ??
+      (units.length === 1
+        ? units[0]
+        : {
+            id: item.unitId,
+            name: item.unitName,
+          });
 
     setForm({
       product: {
@@ -381,7 +384,7 @@ function InvoiceItemDialog({
                   >
                     ₹
                     {calculation.sellingRate.toFixed(
-                      2,
+                      3,
                     )}
                   </Typography>
                 </Paper>
@@ -449,7 +452,7 @@ function InvoiceItemDialog({
                   >
                     ₹
                     {calculation.gstTax.toFixed(
-                      2,
+                      3,
                     )}
                   </Typography>
                 </Paper>
@@ -484,41 +487,7 @@ function InvoiceItemDialog({
                   >
                     ₹
                     {calculation.lineProfit.toFixed(
-                      2,
-                    )}
-                  </Typography>
-                </Paper>
-              </Grid>
-
-              <Grid
-                size={{
-                  xs: 6,
-                  md: 2,
-                }}
-              >
-                <Paper
-                  variant="outlined"
-                  sx={{
-                    p: 2,
-                    textAlign:
-                      'center',
-                  }}
-                >
-                  <Typography
-                    variant="caption"
-                    color="text.secondary"
-                  >
-                    Taxable
-                  </Typography>
-
-                  <Typography
-                    sx={{
-                      fontWeight: 600,
-                    }}
-                  >
-                    ₹
-                    {calculation.taxableAmount.toFixed(
-                      2,
+                      3,
                     )}
                   </Typography>
                 </Paper>
@@ -553,7 +522,7 @@ function InvoiceItemDialog({
                   >
                     ₹
                     {calculation.totalAmount.toFixed(
-                      2,
+                      3,
                     )}
                   </Typography>
                 </Paper>

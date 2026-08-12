@@ -50,7 +50,7 @@ function InvoiceSummary({
         }}
       >
         ₹{' '}
-        {value.toFixed(2)}
+        {value.toFixed(3)}
       </Typography>
     </Stack>
   );

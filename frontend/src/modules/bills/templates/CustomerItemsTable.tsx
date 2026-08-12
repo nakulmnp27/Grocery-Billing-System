@@ -97,7 +97,7 @@ function CustomerItemsTable({
               <td className="text-right">
                 ₹
                 {item.sellingRate.toFixed(
-                  2,
+                    3,
                 )}
               </td>
 
@@ -108,14 +108,14 @@ function CustomerItemsTable({
               <td className="text-right">
                 ₹
                 {item.gstTax.toFixed(
-                  2,
+                    3,
                 )}
               </td>
 
               <td className="text-right text-bold">
                 ₹
                 {item.totalAmount.toFixed(
-                  2,
+                    3,
                 )}
               </td>
             </tr>
