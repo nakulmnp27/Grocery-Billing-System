@@ -163,7 +163,7 @@ function CustomerInvoiceTemplate({
                     ₹
                     {toNumber(
                       item.sellingRate,
-                    ).toFixed(2)}
+                    ).toFixed(3)}
                   </td>
 
                   <td className="text-center">
@@ -177,14 +177,14 @@ function CustomerInvoiceTemplate({
                     ₹
                     {toNumber(
                       item.gstTax,
-                    ).toFixed(2)}
+                    ).toFixed(3)}
                   </td>
 
                   <td className="text-right text-bold">
                     ₹
                     {toNumber(
                       item.totalAmount,
-                    ).toFixed(2)}
+                    ).toFixed(3)}
                   </td>
                 </tr>
               ),
@@ -269,15 +269,15 @@ function CustomerInvoiceTemplate({
                     </td>
 
                     <td className="text-right">
-                      {gross.toFixed(2)}
+                      {gross.toFixed(3)}
                     </td>
 
                     <td className="text-right">
-                      {(gst / 2).toFixed(2)}
+                      {(gst / 2).toFixed(3)}
                     </td>
 
                     <td className="text-right">
-                      {(gst / 2).toFixed(2)}
+                      {(gst / 2).toFixed(3)}
                     </td>
 
                     {index === 0 && (
@@ -315,7 +315,7 @@ function CustomerInvoiceTemplate({
                           toNumber(
                             invoice.totalGst,
                           ) / 2
-                        ).toFixed(2)}
+                        ).toFixed(3)}
                       </td>
                     )}
 
@@ -331,7 +331,7 @@ function CustomerInvoiceTemplate({
                           toNumber(
                             invoice.totalGst,
                           ) / 2
-                        ).toFixed(2)}
+                        ).toFixed(3)}
                       </td>
                     )}
 
@@ -343,7 +343,7 @@ function CustomerInvoiceTemplate({
 
                     {index === 2 && (
                       <td className="text-right">
-                        0.00
+                        0.000
                       </td>
                     )}
 
@@ -357,7 +357,7 @@ function CustomerInvoiceTemplate({
                       <td className="text-right text-bold">
                         {toNumber(
                           invoice.grandTotal,
-                        ).toFixed(2)}
+                        ).toFixed(3)}
                       </td>
                     )}
                   </tr>

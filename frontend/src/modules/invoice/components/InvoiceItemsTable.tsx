@@ -420,28 +420,28 @@ function InvoiceItemsTable({
                       <TableCell align="right">
                         ₹
                         {item.purchaseRate.toFixed(
-                          2,
+                          3,
                         )}
                       </TableCell>
 
                       <TableCell align="right">
                         ₹
                         {item.profitPerUnit.toFixed(
-                          2,
+                          3,
                         )}
                       </TableCell>
 
                       <TableCell align="right">
                         ₹
                         {item.lineProfit.toFixed(
-                          2,
+                          3,
                         )}
                       </TableCell>
 
                       <TableCell align="right">
                         ₹
                         {item.sellingRate.toFixed(
-                          2,
+                          3,
                         )}
                       </TableCell>
 
@@ -455,7 +455,7 @@ function InvoiceItemsTable({
                       <TableCell align="right">
                         ₹
                         {item.gstTax.toFixed(
-                          2,
+                          3,
                         )}
                       </TableCell>
                     </>
@@ -486,7 +486,7 @@ function InvoiceItemsTable({
                   >
                     ₹
                     {item.totalAmount.toFixed(
-                      2,
+                      3,
                     )}
                   </TableCell>
 
@@ -607,28 +607,28 @@ function InvoiceItemsTable({
                             <DetailRow
                               label="Purchase"
                               value={`₹${item.purchaseRate.toFixed(
-                                2,
+                                3,
                               )}`}
                             />
 
                             <DetailRow
-                              label="Profit"
+                              label="Profit/Unit"
                               value={`₹${item.profitPerUnit.toFixed(
-                                2,
+                                3,
                               )}`}
                             />
 
                             <DetailRow
                               label="Selling Rate"
                               value={`₹${item.sellingRate.toFixed(
-                                2,
+                                3,
                               )}`}
                             />
 
                             <DetailRow
                               label="Row Profit"
                               value={`₹${item.lineProfit.toFixed(
-                                2,
+                                3,
                               )}`}
                             />
 
@@ -640,7 +640,7 @@ function InvoiceItemsTable({
                             <DetailRow
                               label="GST Tax"
                               value={`₹${item.gstTax.toFixed(
-                                2,
+                                3,
                               )}`}
                             />
 
