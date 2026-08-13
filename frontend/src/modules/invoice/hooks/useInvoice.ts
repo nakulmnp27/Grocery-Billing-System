@@ -425,6 +425,13 @@ const createNewCustomer = async (
 };
 
   const addItem = () => {
+    if (!selectedCustomer) {
+      toast.error(
+        INVOICE_MESSAGES.CUSTOMER_REQUIRED,
+      );
+
+      return;
+    }
     const quantity = Number(
       currentItem.quantity || 0,
     );
