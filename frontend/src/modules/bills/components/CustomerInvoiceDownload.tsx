@@ -1,12 +1,14 @@
 import DownloadIcon from '@mui/icons-material/Download';
 
 import {
+  CircularProgress,
   IconButton,
   Tooltip,
 } from '@mui/material';
 
 import {
   useRef,
+  useState,
 } from 'react';
 
 import type { Bill } from '../bill.types';
@@ -32,16 +34,31 @@ function CustomerInvoiceDownload({
 }: Props) {
   const invoiceRef =
     useRef<HTMLDivElement>(null);
+  
+    const [
+  loading,
+  setLoading,
+] = useState(false);
 
-  const handleDownload = async () => {
-    if (!invoiceRef.current) {
+const handleDownload =
+  async () => {
+    if (
+      !invoiceRef.current ||
+      loading
+    ) {
       return;
     }
 
-    await downloadInvoicePdf(
-      invoiceRef.current,
-      bill.invoiceNumber,
-    );
+    try {
+      setLoading(true);
+
+      await downloadInvoicePdf(
+        invoiceRef.current,
+        `${bill.invoiceNumber}-Customer`,
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -50,8 +67,15 @@ function CustomerInvoiceDownload({
         <IconButton
           color="primary"
           onClick={handleDownload}
+          disabled={loading}
         >
-          <DownloadIcon />
+            {loading ? (
+              <CircularProgress
+                size={20}
+              />
+            ) : (
+              <DownloadIcon />
+            )}
         </IconButton>
       </Tooltip>
 
