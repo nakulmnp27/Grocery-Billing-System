@@ -71,6 +71,7 @@ export class InvoiceService {
   async create(createInvoiceDto: CreateInvoiceDto) {
     let customerName = 'Walk-in Customer';
     let customerMobile: string | null = null;
+    let customerAddress: string | null = null;
 
     if (createInvoiceDto.customerId) {
       const customer =
@@ -86,6 +87,8 @@ export class InvoiceService {
 
       customerName = customer.name;
       customerMobile = customer.mobile;
+      customerAddress =
+        customer.address;
     }
 
     // const productIds = createInvoiceDto.items.map(
@@ -200,7 +203,8 @@ if (units.length !== unitIds.length) {
 
         productName: product.name,
 
-        hsnCode: product.hsnCode,
+        hsnCode:
+          product.hsnCode ?? '',
 
         purchaseRate: item.purchaseRate,
 
@@ -247,6 +251,8 @@ if (units.length !== unitIds.length) {
 
         customerMobile,
 
+        customerAddress,
+
         subTotal,
 
         totalGst,
@@ -272,6 +278,7 @@ if (units.length !== unitIds.length) {
         createInvoiceDto,
         customerName,
         customerMobile,
+        customerAddress,
         subTotal,
         totalGst,
         totalProfit,

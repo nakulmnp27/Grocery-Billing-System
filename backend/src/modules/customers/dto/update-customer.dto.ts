@@ -26,4 +26,13 @@ export class UpdateCustomerDto {
   @Length(10, 10)
   @Matches(/^[0-9]+$/)
   mobile?: string;
+
+  @ApiPropertyOptional({
+    example: '45A, Cutchery Street, Gobichettipalayam',
+    description: 'Customer address',
+  })
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  address?: string;
 }

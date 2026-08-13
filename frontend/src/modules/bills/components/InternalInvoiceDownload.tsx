@@ -16,13 +16,19 @@ import InternalInvoiceTemplate from '../templates/InternalInvoiceTemplate';
 import {
   downloadInvoicePdf,
 } from '../invoicePdf.service';
+import type {
+  StoreSettings,
+} from '../../settings/settings.types';
 
 type Props = {
   bill: Bill;
+
+  storeSettings: StoreSettings | null;
 };
 
 function InternalInvoiceDownload({
   bill,
+  storeSettings,
 }: Props) {
   const invoiceRef =
     useRef<HTMLDivElement>(null);
@@ -59,6 +65,9 @@ function InternalInvoiceDownload({
         <div ref={invoiceRef}>
           <InternalInvoiceTemplate
             invoice={bill}
+            storeSettings={
+              storeSettings
+            }
           />
         </div>
       </div>

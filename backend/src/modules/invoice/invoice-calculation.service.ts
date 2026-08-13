@@ -9,15 +9,11 @@ export class InvoiceCalculationService {
       productId: number;
       productName: string;
       hsnCode: string;
-
       purchaseRate: number;
       profitPerUnit: number;
-
       unitId: number;
       unitName: string;
-
       quantity: number;
-
       gstPercentage: number;
     }[],
   ) {
@@ -29,20 +25,33 @@ export class InvoiceCalculationService {
     let grandTotal = 0;
 
     for (const item of items) {
+      const grossSellingRate =
+        item.purchaseRate +
+        item.profitPerUnit;
+
       const sellingRate =
-        item.purchaseRate + item.profitPerUnit;
+        grossSellingRate /
+        (1 + item.gstPercentage / 100);
+
+      const gstPerUnit =
+        grossSellingRate -
+        sellingRate;
 
       const taxableAmount =
-        item.quantity * sellingRate;
+        item.quantity *
+        sellingRate;
 
       const gstTax =
-        (taxableAmount * item.gstPercentage) / 100;
+        gstPerUnit *
+        item.quantity;
 
       const lineProfit =
-        item.quantity * item.profitPerUnit;
+        item.quantity *
+        item.profitPerUnit;
 
       const totalAmount =
-        taxableAmount + gstTax;
+        grossSellingRate *
+        item.quantity;
 
       subTotal += taxableAmount;
       totalGst += gstTax;
@@ -58,7 +67,8 @@ export class InvoiceCalculationService {
 
         purchaseRate: item.purchaseRate,
 
-        profitPerUnit: item.profitPerUnit,
+        profitPerUnit:
+          item.profitPerUnit,
 
         sellingRate,
 
@@ -68,7 +78,8 @@ export class InvoiceCalculationService {
 
         quantity: item.quantity,
 
-        gstPercentage: item.gstPercentage,
+        gstPercentage:
+          item.gstPercentage,
 
         taxableAmount,
 

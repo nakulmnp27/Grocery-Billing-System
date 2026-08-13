@@ -73,7 +73,9 @@ export class ProductsRepository {
     return this.prisma.product.create({
       data: {
         name: createProductDto.name,
-        hsnCode: createProductDto.hsnCode,
+        hsnCode:
+          createProductDto.hsnCode ||
+          null,
         gstPercentage: createProductDto.gstPercentage,
 
         productUnits: {
@@ -104,7 +106,9 @@ export class ProductsRepository {
       },
       data: {
         name: updateProductDto.name,
-        hsnCode: updateProductDto.hsnCode,
+        hsnCode:
+          updateProductDto.hsnCode ||
+          null,
         gstPercentage:
           updateProductDto.gstPercentage,
 

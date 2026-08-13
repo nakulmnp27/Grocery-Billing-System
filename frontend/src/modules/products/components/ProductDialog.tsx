@@ -158,10 +158,7 @@ function ProductDialog({
                 helperText={
                   errors.hsnCode?.message
                 }
-                {...register('hsnCode', {
-                  required:
-                    PRODUCT_VALIDATION.HSN_REQUIRED,
-                })}
+                {...register('hsnCode')}
               />
             </Grid>
 

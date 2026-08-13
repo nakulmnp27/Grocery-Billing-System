@@ -49,7 +49,7 @@ model Product {
 
   name String
 
-  hsnCode String @map("hsn_code")
+  hsnCode String? @map("hsn_code")
 
   gstPercentage Decimal @db.Decimal(5,2) @map("gst_percentage")
 
@@ -86,6 +86,7 @@ model Customer {
 
   name   String
   mobile String?
+  address String?
 
   isActive Boolean @default(true) @map("is_active")
 
@@ -107,14 +108,15 @@ model Invoice {
 
   customerName String @map("customer_name")
   customerMobile String? @map("customer_mobile")
+  customerAddress String? @map("customer_address")
 
-  subTotal Decimal @db.Decimal(10,2) @map("sub_total")
+  subTotal Decimal @db.Decimal(10,3) @map("sub_total")
 
-  totalGst Decimal @db.Decimal(10,2) @map("total_gst")
+  totalGst Decimal @db.Decimal(10,3) @map("total_gst")
 
-  totalProfit Decimal @db.Decimal(10,2) @map("total_profit")
+  totalProfit Decimal @db.Decimal(10,3) @map("total_profit")
 
-  grandTotal Decimal @db.Decimal(10,2) @map("grand_total")
+  grandTotal Decimal @db.Decimal(10,3) @map("grand_total")
   status InvoiceStatus @default(DRAFT)
 
   createdAt DateTime @default(now()) @map("created_at")
@@ -139,28 +141,28 @@ model InvoiceItem {
 
   hsnCode String @map("hsn_code")
 
-  purchaseRate Decimal @db.Decimal(10,2) @map("purchase_rate")
+  purchaseRate Decimal @db.Decimal(10,3) @map("purchase_rate")
 
-  profitPerUnit Decimal @db.Decimal(10,2) @map("profit_per_unit")
+  profitPerUnit Decimal @db.Decimal(10,3) @map("profit_per_unit")
 
-  sellingRate Decimal @db.Decimal(10,2) @map("selling_rate")
+  sellingRate Decimal @db.Decimal(10,3) @map("selling_rate")
 
   unitId Int @map("unit_id")
   unit Unit @relation(fields: [unitId], references: [id])
 
   unitName String @map("unit_name")
 
-  quantity Decimal @db.Decimal(10,2)
+  quantity Decimal @db.Decimal(10,3)
 
-  gstPercentage Decimal @db.Decimal(5,2) @map("gst_percentage")
+  gstPercentage Decimal @db.Decimal(5,3) @map("gst_percentage")
 
-  taxableAmount Decimal @db.Decimal(10,2) @map("taxable_amount")
+  taxableAmount Decimal @db.Decimal(10,3) @map("taxable_amount")
 
-  gstTax Decimal @db.Decimal(10,2) @map("gst_tax")
+  gstTax Decimal @db.Decimal(10,3) @map("gst_tax")
 
-  lineProfit Decimal @db.Decimal(10,2) @map("line_profit")
+  lineProfit Decimal @db.Decimal(10,3) @map("line_profit")
 
-  totalAmount Decimal @db.Decimal(10,2) @map("total_amount")
+  totalAmount Decimal @db.Decimal(10,3) @map("total_amount")
 
   createdAt DateTime @default(now()) @map("created_at")
 

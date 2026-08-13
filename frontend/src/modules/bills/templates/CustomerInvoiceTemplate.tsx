@@ -3,47 +3,91 @@ import './customerInvoice.css';
 import type {
   Bill,
 } from '../bill.types';
+import type {
+  StoreSettings,
+} from '../../settings/settings.types';
 
 type Props = {
   invoice: Bill;
+  storeSettings: StoreSettings | null;
 };
 
 function CustomerInvoiceTemplate({
   invoice,
+  storeSettings,
 }: Props) {
   const toNumber = (
     value: number | string,
   ) => Number(value);
+
+  const addressLines =
+    storeSettings?.address
+      ?.split(',')
+      .map((line) =>
+        line.trim(),
+      )
+      .filter(Boolean) ?? [];
+
+  const formatGstTax = (
+    item: {
+      quantity: number | string;
+      sellingRate: number | string;
+      totalAmount: number | string;
+    },
+  ) => {
+    const taxableAmount =
+      toNumber(
+        item.quantity,
+      ) *
+      toNumber(
+        item.sellingRate,
+      );
+
+    return (
+      toNumber(
+        item.totalAmount,
+      ) - taxableAmount
+    ).toFixed(2);
+  };
 
   return (
     <div className="invoice-page">
       <header className="invoice-header">
         <div className="top-row">
           <div>
-            GSTIN : 33ABCDE1234F1Z5
+            GSTIN :
+            {' '}
+            {storeSettings?.gstNumber ||
+              '-'}
           </div>
 
           <div>
-            Mobile : 9677377161 / 9842555464
+            Mobile :
+            {' '}
+            {storeSettings?.phoneNumber ||
+              '-'}
           </div>
         </div>
 
         <div className="shop-details">
           <h1>
-            SRI AMMAN STORES
+            {storeSettings?.storeName ||
+              'Store Name'}
           </h1>
 
-          <p>
-            45a, Cutchery Street, Ram Nagar,
-          </p>
-
-          <p>
-            Gobichettipalayam - 638452
-          </p>
-
-          <p>
-            Erode(dt)
-          </p>
+          {addressLines.length > 0 ? (
+            addressLines.map(
+              (line, index) => (
+                <p key={index}>
+                  {line}
+                </p>
+              ),
+            )
+          ) : (
+            <p>
+              Store Address
+            </p>
+          )}
         </div>
 
         <div className="bill-row">
@@ -66,25 +110,33 @@ function CustomerInvoiceTemplate({
 
       <section className="customer-section">
         <div className="to-section">
-          <h4>
+          <div className="to-title">
             TO
-          </h4>
+          </div>
+
+          <div className="to-details">
+            <p>
+              {invoice.customerName}
+            </p>
+
+            {invoice.customerAddress && (
+              <p>
+                {invoice.customerAddress}
+              </p>
+            )}
+
+            {invoice.customerMobile && (
+              <p>
+                {invoice.customerMobile}
+              </p>
+            )}
+          </div>
         </div>
 
         <div className="customer-details">
-          <h4>
+          <div className="customer-details-title">
             CUSTOMER/SHIPMENT DETAILS
-          </h4>
-
-          <p>
-            {invoice.customerName}
-          </p>
-
-          {invoice.customerMobile && (
-            <p>
-              {invoice.customerMobile}
-            </p>
-          )}
+          </div>
         </div>
       </section>
 
@@ -163,7 +215,7 @@ function CustomerInvoiceTemplate({
                     ₹
                     {toNumber(
                       item.sellingRate,
-                    ).toFixed(3)}
+                    ).toFixed(2)}
                   </td>
 
                   <td className="text-center">
@@ -175,16 +227,14 @@ function CustomerInvoiceTemplate({
 
                   <td className="text-right">
                     ₹
-                    {toNumber(
-                      item.gstTax,
-                    ).toFixed(3)}
+                    {formatGstTax(item)}
                   </td>
 
                   <td className="text-right text-bold">
                     ₹
                     {toNumber(
                       item.totalAmount,
-                    ).toFixed(3)}
+                    ).toFixed(2)}
                   </td>
                 </tr>
               ),
@@ -217,10 +267,7 @@ function CustomerInvoiceTemplate({
                 Bank Payment Through
               </th>
 
-              <th className="tax-amount-column">
-                Tax Amt
-              </th>
-
+              <th className="tax-amount-column"></th>
               <th className="value-column"></th>
             </tr>
           </thead>
@@ -238,10 +285,7 @@ function CustomerInvoiceTemplate({
 
                 const gross =
                   gstItems.reduce(
-                    (
-                      total,
-                      item,
-                    ) =>
+                    (total, item) =>
                       total +
                       toNumber(
                         item.taxableAmount,
@@ -249,18 +293,19 @@ function CustomerInvoiceTemplate({
                     0,
                   );
 
-                const gst =
-                  gstItems.reduce(
-                    (
-                      total,
-                      item,
-                    ) =>
-                      total +
-                      toNumber(
-                        item.gstTax,
-                      ),
-                    0,
-                  );
+                  const gstTax =
+                    gstItems.reduce(
+                      (total, item) =>
+                        total +
+                        toNumber(item.gstTax),
+                      0,
+                    );
+
+                  const cgst =
+                    gstTax / 2;
+
+                  const sgst =
+                    gstTax / 2;
 
                 return (
                   <tr key={gstRate}>
@@ -269,15 +314,15 @@ function CustomerInvoiceTemplate({
                     </td>
 
                     <td className="text-right">
-                      {gross.toFixed(3)}
+                      {gross.toFixed(2)}
                     </td>
 
                     <td className="text-right">
-                      {(gst / 2).toFixed(3)}
+                      {cgst.toFixed(2)}
                     </td>
 
                     <td className="text-right">
-                      {(gst / 2).toFixed(3)}
+                      {sgst.toFixed(2)}
                     </td>
 
                     {index === 0 && (
@@ -294,7 +339,7 @@ function CustomerInvoiceTemplate({
                         </div>
 
                         <div>
-                          A/c No : 50100161756623
+                          A/c No : 50200114600832
                         </div>
 
                         <div>
@@ -304,66 +349,89 @@ function CustomerInvoiceTemplate({
                     )}
 
                     {index === 0 && (
-                      <td className="text-bold">
-                        CGST
-                      </td>
-                    )}
+                      <>
+                        <td className="text-bold">
+                          Taxable Amount
+                        </td>
 
-                    {index === 0 && (
-                      <td className="text-right">
-                        {(
-                          toNumber(
-                            invoice.totalGst,
-                          ) / 2
-                        ).toFixed(3)}
-                      </td>
+                        <td className="text-right">
+                          {toNumber(
+                            invoice.subTotal,
+                          ).toFixed(2)}
+                        </td>
+                      </>
                     )}
 
                     {index === 1 && (
-                      <td className="text-bold">
-                        SGST
-                      </td>
-                    )}
+                      <>
+                        <td className="text-bold">
+                          CGST
+                        </td>
 
-                    {index === 1 && (
-                      <td className="text-right">
-                        {(
-                          toNumber(
-                            invoice.totalGst,
-                          ) / 2
-                        ).toFixed(3)}
-                      </td>
-                    )}
-
-                    {index === 2 && (
-                      <td className="text-bold">
-                        Round Off
-                      </td>
+                        <td className="text-right">
+                          {(
+                            toNumber(
+                              invoice.totalGst,
+                            ) / 2
+                          ).toFixed(2)}
+                        </td>
+                      </>
                     )}
 
                     {index === 2 && (
-                      <td className="text-right">
-                        0.000
-                      </td>
-                    )}
+                      <>
+                        <td className="text-bold">
+                          SGST
+                        </td>
 
-                    {index === 3 && (
-                      <td className="text-bold">
-                        TOTAL
-                      </td>
+                        <td className="text-right">
+                          {(
+                            toNumber(
+                              invoice.totalGst,
+                            ) / 2
+                          ).toFixed(2)}
+                        </td>
+                      </>
                     )}
+                    {index === 3 && (
+        <>
+          <td className="text-bold">
+            Round Off
+          </td>
 
-                    {index === 3 && (
-                      <td className="text-right text-bold">
-                        {toNumber(
-                          invoice.grandTotal,
-                        ).toFixed(3)}
-                      </td>
-                    )}
+          <td className="text-right">
+            0.000
+          </td>
+        </>
+      )}
                   </tr>
                 );
               },
             )}
+
+            <tr>
+              <td className="text-center"></td>
+
+              <td className="text-right"></td>
+
+              <td className="text-right"></td>
+
+              <td className="text-right"></td>
+
+              <td className="bank-details-cell"></td>
+
+              <td className="text-bold">
+                TOTAL
+              </td>
+
+              <td className="text-right text-bold">
+                {toNumber(
+                  invoice.grandTotal,
+                ).toFixed(2)}
+              </td>
+            </tr>
+
+
           </tbody>
         </table>
       </section>
@@ -371,15 +439,18 @@ function CustomerInvoiceTemplate({
       <section className="footer-section">
         <div className="footer-note">
           <span>
-            E & O.E. Subjected to Gobi
+            E & O.E. Subjected to Gobi 
           </span>
-
+          <span>{" | "}</span>
           <span>
             Goods once sold cannot be taken back
           </span>
 
           <span>
-            for Sri Amman Stores
+            for
+            {' '}
+            {storeSettings?.storeName ||
+              'Store'}
           </span>
         </div>
       </section>

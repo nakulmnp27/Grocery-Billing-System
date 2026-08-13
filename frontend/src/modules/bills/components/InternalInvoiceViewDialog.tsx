@@ -10,16 +10,21 @@ import {
 import type { Bill } from '../bill.types';
 
 import InternalInvoiceTemplate from '../templates/InternalInvoiceTemplate';
+import type {
+  StoreSettings,
+} from '../../settings/settings.types';
 
 type Props = {
   open: boolean;
   bill: Bill | null;
+  storeSettings: StoreSettings | null;
   onClose: () => void;
 };
 
 function InternalInvoiceViewDialog({
   open,
   bill,
+  storeSettings,
   onClose,
 }: Props) {
   return (
@@ -65,6 +70,9 @@ function InternalInvoiceViewDialog({
           >
             <InternalInvoiceTemplate
               invoice={bill}
+              storeSettings={
+                storeSettings
+              }
             />
           </Box>
         )}

@@ -3,11 +3,14 @@ import {
   IsArray,
   IsNotEmpty,
   IsNumber,
-  IsPositive,
   Min,
+  IsOptional,
   IsString,
 } from 'class-validator';
-import { ApiProperty } from '@nestjs/swagger';
+import {
+  ApiProperty,
+  ApiPropertyOptional,
+} from '@nestjs/swagger';
 
 export class UpdateProductDto {
   @ApiProperty({
@@ -17,12 +20,12 @@ export class UpdateProductDto {
   @IsNotEmpty()
   name: string;
 
-  @ApiProperty({
+  @ApiPropertyOptional({
     example: '1006',
   })
+  @IsOptional()
   @IsString()
-  @IsNotEmpty()
-  hsnCode: string;
+  hsnCode?: string;
 
   @ApiProperty({
     example: 5,

@@ -1,13 +1,18 @@
 import './internalInvoice.css';
 
 import type { Bill } from '../bill.types';
+import type {
+  StoreSettings,
+} from '../../settings/settings.types';
 
 type Props = {
   invoice: Bill;
+  storeSettings: StoreSettings | null;
 };
 
 function InternalInvoiceTemplate({
   invoice,
+  storeSettings,
 }: Props) {
   const formatDate = (
     value: string,
@@ -23,35 +28,69 @@ function InternalInvoiceTemplate({
     return Number(value).toFixed(3);
   };
 
+  const addressLines =
+    storeSettings?.address
+      ?.split(',')
+      .map((line) =>
+        line.trim(),
+      )
+      .filter(Boolean) ?? [];
+
+  const formatGstTax = (
+    item: {
+      quantity: number | string;
+      sellingRate: number | string;
+      totalAmount: number | string;
+    },
+  ) => {
+    const taxableAmount =
+      Number(item.quantity) *
+      Number(item.sellingRate);
+
+    return (
+      Number(item.totalAmount) -
+      taxableAmount
+    ).toFixed(3);
+  };
+
   return (
     <div className="internal-invoice-page">
       <div className="internal-invoice-header">
         <div className="internal-top-row">
           <span>
-            GSTIN : 33ABCDE1234F1Z5
+            GSTIN :
+            {' '}
+            {storeSettings?.gstNumber ||
+              '-'}
           </span>
 
           <span>
-            Mobile : 9677377161 / 9842555464
+            Mobile :
+            {' '}
+            {storeSettings?.phoneNumber ||
+              '-'}
           </span>
         </div>
 
         <div className="internal-shop-details">
           <h1>
-            SRI AMMAN STORES
+            {storeSettings?.storeName ||
+              'Store Name'}
           </h1>
 
-          <p>
-            45a, Cutchery Street, Ram Nagar,
-          </p>
-
-          <p>
-            Gobichettipalayam - 638452
-          </p>
-
-          <p>
-            Erode(dt)
-          </p>
+          {addressLines.length > 0 ? (
+            addressLines.map(
+              (line, index) => (
+                <p key={index}>
+                  {line}
+                </p>
+              ),
+            )
+          ) : (
+            <p>
+              Store Address
+            </p>
+          )}
         </div>
 
         <div className="internal-bill-row">
@@ -85,6 +124,12 @@ function InternalInvoiceTemplate({
             {invoice.customerMobile}
           </div>
         )}
+
+        {invoice.customerAddress && (
+          <div>
+            {invoice.customerAddress}
+          </div>
+        )}
       </div>
 
       <div className="internal-items-section">
@@ -112,6 +157,10 @@ function InternalInvoiceTemplate({
               </th>
 
               <th>
+                Row Profit
+              </th>
+
+              <th>
                 Rate
               </th>
 
@@ -123,9 +172,9 @@ function InternalInvoiceTemplate({
                 GST Tax
               </th>
 
-              <th>
+              {/* <th>
                 Row Profit
-              </th>
+              </th> */}
 
               <th>
                 Amount
@@ -175,6 +224,13 @@ function InternalInvoiceTemplate({
                   <td>
                     ₹
                     {formatAmount(
+                      item.lineProfit,
+                    )}
+                  </td>
+
+                  <td>
+                    ₹
+                    {formatAmount(
                       item.sellingRate,
                     )}
                   </td>
@@ -188,17 +244,15 @@ function InternalInvoiceTemplate({
 
                   <td>
                     ₹
-                    {formatAmount(
-                      item.gstTax,
-                    )}
+                    {formatGstTax(item)}
                   </td>
 
-                  <td>
+                  {/* <td>
                     ₹
                     {formatAmount(
                       item.lineProfit,
                     )}
-                  </td>
+                  </td> */}
 
                   <td>
                     ₹
@@ -233,6 +287,10 @@ function InternalInvoiceTemplate({
                 <th>
                   SGST
                 </th>
+
+                <th>
+                  Taxable Amount
+                </th>
               </tr>
             </thead>
 
@@ -260,18 +318,19 @@ function InternalInvoiceTemplate({
                       0,
                     );
 
-                  const gst =
+                  const gstTax =
                     items.reduce(
-                      (
-                        total,
-                        item,
-                      ) =>
+                      (total, item) =>
                         total +
-                        Number(
-                          item.gstTax,
-                        ),
+                        Number(item.gstTax),
                       0,
                     );
+
+                  const cgst =
+                    gstTax / 2;
+
+                  const sgst =
+                    gstTax / 2;
 
                   return (
                     <tr key={gstRate}>
@@ -284,11 +343,15 @@ function InternalInvoiceTemplate({
                       </td>
 
                       <td>
-                        {(gst / 2).toFixed(3)}
+                        {cgst.toFixed(3)}
                       </td>
 
                       <td>
-                        {(gst / 2).toFixed(3)}
+                        {sgst.toFixed(3)}
+                      </td>
+
+                      <td>
+                        {gstTax.toFixed(3)}
                       </td>
                     </tr>
                   );
@@ -312,7 +375,7 @@ function InternalInvoiceTemplate({
           </p>
 
           <p>
-            A/c No : 50100161756623
+            A/c No : 50200114600832
           </p>
 
           <p>
@@ -321,6 +384,19 @@ function InternalInvoiceTemplate({
         </div>
 
         <div className="internal-tax-section">
+          <div>
+            <span>
+              Taxable Amount
+            </span>
+
+            <strong>
+              ₹
+              {formatAmount(
+                invoice.subTotal,
+              )}
+            </strong>
+          </div>
+
           <div>
             <span>
               CGST
@@ -391,7 +467,10 @@ function InternalInvoiceTemplate({
         </span>
 
         <span>
-          for Sri Amman Stores
+          for
+          {' '}
+          {storeSettings?.storeName ||
+            'Store'}
         </span>
       </div>
     </div>

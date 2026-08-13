@@ -72,7 +72,7 @@ function ProductsTable({
               </TableCell>
 
               <TableCell>
-                {product.hsnCode}
+                {product?.hsnCode}
               </TableCell>
 
               <TableCell>

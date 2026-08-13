@@ -29,6 +29,8 @@ export interface InternalCopy {
 
   customerMobile: string | null;
 
+  customerAddress: string | null;
+
   createdAt: Date;
 
   items: InternalCopyItem[];

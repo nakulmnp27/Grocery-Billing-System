@@ -107,7 +107,7 @@ useEffect(() => {
           product.name
             .toLowerCase()
             .includes(value) ||
-          product.hsnCode
+          (product.hsnCode ?? '')
             .toLowerCase()
             .includes(value),
       );

@@ -21,7 +21,7 @@ export type Product = {
 
   name: string;
 
-  hsnCode: string;
+  hsnCode: string | null;
 
   gstPercentage: number;
 
@@ -37,7 +37,7 @@ export type Product = {
 export type CreateProduct = {
   name: string;
 
-  hsnCode: string;
+  hsnCode?: string;
 
   gstPercentage: number;
 

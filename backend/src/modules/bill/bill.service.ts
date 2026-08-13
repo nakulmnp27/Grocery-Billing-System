@@ -4,6 +4,7 @@ import {
 } from '@nestjs/common';
 
 import { BillRepository } from './bill.repository';
+import { SettingsRepository } from '../settings/settings.repository';
 
 import { billMessages } from './constants/bill.constant';
 
@@ -11,6 +12,7 @@ import { billMessages } from './constants/bill.constant';
 export class BillService {
   constructor(
     private readonly billRepository: BillRepository,
+    private readonly settingsRepository: SettingsRepository,
   ) {}
 
   async getCustomerCopy(id: number) {
@@ -23,15 +25,23 @@ export class BillService {
       );
     }
 
+    const storeSettings =
+      await this.settingsRepository.findSettings();
+
     return {
       success: true,
       message: billMessages.customerCopyFetched,
       data: {
+        storeSettings,
+
         invoiceNumber: invoice.invoiceNumber,
 
         customerName: invoice.customerName,
 
         customerMobile: invoice.customerMobile,
+
+        customerAddress:
+          invoice.customerAddress,
 
         createdAt: invoice.createdAt,
 
@@ -72,15 +82,23 @@ export class BillService {
       );
     }
 
+    const storeSettings =
+      await this.settingsRepository.findSettings();
+
     return {
       success: true,
       message: billMessages.internalCopyFetched,
       data: {
+        storeSettings,
+
         invoiceNumber: invoice.invoiceNumber,
 
         customerName: invoice.customerName,
 
         customerMobile: invoice.customerMobile,
+
+        customerAddress:
+          invoice.customerAddress,
 
         createdAt: invoice.createdAt,
 

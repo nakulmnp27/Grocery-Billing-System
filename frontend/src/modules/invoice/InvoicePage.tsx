@@ -177,6 +177,33 @@ useEffect(() => {
           removeItem
         }
       />
+      <Box
+  sx={{
+    display: 'flex',
+    justifyContent: 'flex-end',
+    gap: 2,
+    mt: 3,
+    flexWrap: 'wrap',
+    width: '100%',
+    overflow: 'hidden',
+  }}
+>
+  <Button
+    variant="outlined"
+    disabled={saving}
+    onClick={saveDraft}
+  >
+    Save Draft
+  </Button>
+
+  <Button
+    variant="contained"
+    disabled={saving}
+    onClick={generateInvoice}
+  >
+    Generate Invoice
+  </Button>
+</Box>
 
       <Grid
         container
@@ -209,34 +236,6 @@ useEffect(() => {
           />
         </Grid>
       </Grid>
-
-<Box
-  sx={{
-    display: 'flex',
-    justifyContent: 'flex-end',
-    gap: 2,
-    mt: 3,
-    flexWrap: 'wrap',
-    width: '100%',
-    overflow: 'hidden',
-  }}
->
-  <Button
-    variant="outlined"
-    disabled={saving}
-    onClick={saveDraft}
-  >
-    Save Draft
-  </Button>
-
-  <Button
-    variant="contained"
-    disabled={saving}
-    onClick={generateInvoice}
-  >
-    Generate Invoice
-  </Button>
-</Box>
 
       <InvoiceItemDialog
         open={editDialogOpen}

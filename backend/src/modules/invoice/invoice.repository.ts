@@ -133,6 +133,7 @@ async updateDraft(
   invoiceId: number,
   customerName: string,
   customerMobile: string | null,
+  customerAddress: string | null,
   subTotal: number,
   totalGst: number,
   totalProfit: number,
@@ -149,6 +150,8 @@ async updateDraft(
           customerName,
 
           customerMobile,
+
+          customerAddress,
 
           subTotal,
 
@@ -269,83 +272,159 @@ async updateDraft(
     });
   }
 
-  async create(
-    createInvoiceDto: CreateInvoiceDto,
-    customerName: string,
-    customerMobile: string | null,
-    subTotal: number,
-    totalGst: number,
-    totalProfit: number,
-    grandTotal: number,
-    invoiceItems: InvoiceItemData[],
-  ) {
-    const invoiceId = await this.prisma.$transaction(
+async create(
+  createInvoiceDto: CreateInvoiceDto,
+  customerName: string,
+  customerMobile: string | null,
+  customerAddress: string | null,
+  subTotal: number,
+  totalGst: number,
+  totalProfit: number,
+  grandTotal: number,
+  invoiceItems: InvoiceItemData[],
+) {
+  const invoiceId =
+    await this.prisma.$transaction(
       async (tx) => {
-        const invoice = await tx.invoice.create({
-          data: {
-            customerId:
-              createInvoiceDto.customerId,
+        const invoice =
+          await tx.invoice.create({
+            data: {
+              customerId:
+                createInvoiceDto.customerId,
 
-            customerName,
+              customerName,
 
-            customerMobile,
+              customerMobile,
 
-            subTotal,
+              customerAddress,
 
-            totalGst,
+              subTotal,
 
-            totalProfit,
+              totalGst,
 
-            grandTotal,
-            status:createInvoiceDto.status,
+              totalProfit,
 
-            invoiceNumber: '',
-          },
-        });
+              grandTotal,
 
-        const invoiceNumber = invoice.id
-          .toString()
-          .padStart(
-            invoiceCalculationKeys.invoiceNumberLength,
-            '0',
-          );
+              status:
+                createInvoiceDto.status,
+
+              invoiceNumber: '',
+            },
+          });
+
+        const invoiceNumber =
+          invoice.id
+            .toString()
+            .padStart(
+              invoiceCalculationKeys.invoiceNumberLength,
+              '0',
+            );
 
         await tx.invoice.update({
           where: {
             id: invoice.id,
           },
+
           data: {
             invoiceNumber,
           },
         });
 
         await tx.invoiceItem.createMany({
-          data: invoiceItems.map((item) => ({
-            invoiceId: invoice.id,
+          data: invoiceItems.map(
+            (item) => ({
+              invoiceId:
+                invoice.id,
 
-            productId: item.productId,
-            productName: item.productName,
+              productId:
+                item.productId,
 
-            hsnCode: item.hsnCode,
+              productName:
+                item.productName,
 
-            purchaseRate: item.purchaseRate,
-            profitPerUnit: item.profitPerUnit,
-            sellingRate: item.sellingRate,
+              hsnCode:
+                item.hsnCode,
 
-            unitId: item.unitId,
-            unitName: item.unitName,
+              purchaseRate:
+                item.purchaseRate,
 
-            quantity: item.quantity,
+              profitPerUnit:
+                item.profitPerUnit,
 
-            gstPercentage: item.gstPercentage,
-            taxableAmount: item.taxableAmount,
-            gstTax: item.gstTax,
+              sellingRate:
+                item.sellingRate,
 
-            lineProfit: item.lineProfit,
+              unitId:
+                item.unitId,
 
-            totalAmount: item.totalAmount,
-          })),
+              unitName:
+                item.unitName,
+
+              quantity:
+                item.quantity,
+
+              gstPercentage:
+                item.gstPercentage,
+
+              taxableAmount:
+                item.taxableAmount,
+
+              gstTax:
+                item.gstTax,
+
+              lineProfit:
+                item.lineProfit,
+
+              totalAmount:
+                item.totalAmount,
+            }),
+          ),
         });
+
+        if (
+          createInvoiceDto.status ===
+            invoiceStatus.completed &&
+          createInvoiceDto.customerId
+        ) {
+          const drafts =
+            await tx.invoice.findMany({
+              where: {
+                customerId:
+                  createInvoiceDto.customerId,
+
+                status:
+                  invoiceStatus.draft,
+              },
+
+              select: {
+                id: true,
+              },
+            });
+
+          const draftIds =
+            drafts.map(
+              (draft) => draft.id,
+            );
+
+          if (draftIds.length > 0) {
+            await tx.invoiceItem.deleteMany({
+              where: {
+                invoiceId: {
+                  in: draftIds,
+                },
+              },
+            });
+
+            await tx.invoice.deleteMany({
+              where: {
+                id: {
+                  in: draftIds,
+                },
+              },
+            });
+          }
+        }
 
         return invoice.id;
       },
@@ -354,13 +433,14 @@ async updateDraft(
       },
     );
 
-    return this.prisma.invoice.findUnique({
-      where: {
-        id: invoiceId,
-      },
-      include: {
-        invoiceItems: true,
-      },
-    });
-  }
+  return this.prisma.invoice.findUnique({
+    where: {
+      id: invoiceId,
+    },
+
+    include: {
+      invoiceItems: true,
+    },
+  });
+}
 }
