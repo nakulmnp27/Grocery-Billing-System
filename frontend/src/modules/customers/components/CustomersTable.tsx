@@ -49,6 +49,10 @@ function CustomersTable({
             </TableCell>
 
             <TableCell>
+              Address
+            </TableCell>
+
+            <TableCell>
               Status
             </TableCell>
 
@@ -74,6 +78,11 @@ function CustomersTable({
 
               <TableCell>
                 {customer.mobile ||
+                  '-'}
+              </TableCell>
+
+              <TableCell>
+                {customer.address ||
                   '-'}
               </TableCell>
 

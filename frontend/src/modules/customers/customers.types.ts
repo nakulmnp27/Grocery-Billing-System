@@ -7,6 +7,8 @@ export type Customer = {
 
   mobile: string | null;
 
+  address: string | null;
+
   isActive: boolean;
 
   createdAt: string;
@@ -18,6 +20,8 @@ export type CreateCustomer = {
   name: string;
 
   mobile: string;
+
+  address: string;
 };
 
 export type UpdateCustomer =

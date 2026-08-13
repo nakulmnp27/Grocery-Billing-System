@@ -25,6 +25,19 @@ type Props = {
 function CustomerItemsTable({
   items,
 }: Props) {
+  const formatGstTax = (
+    item: Item,
+  ) => {
+    const taxableAmount =
+      Number(item.quantity) *
+      Number(item.sellingRate);
+
+    return (
+      Number(item.totalAmount) -
+      taxableAmount
+    ).toFixed(3);
+  };
+
   return (
     <table className="invoice-table section">
       <thead>
@@ -107,9 +120,7 @@ function CustomerItemsTable({
 
               <td className="text-right">
                 ₹
-                {item.gstTax.toFixed(
-                    3,
-                )}
+                {formatGstTax(item)}
               </td>
 
               <td className="text-right text-bold">

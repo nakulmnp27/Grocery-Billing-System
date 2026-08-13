@@ -101,16 +101,21 @@ import {
 import {
   useRef,
 } from 'react';
+import type {
+  StoreSettings,
+} from '../../settings/settings.types';
 
 type Props = {
   open: boolean;
   bill: Bill | null;
+  storeSettings: StoreSettings | null;
   onClose: () => void;
 };
 
 function BillViewDialog({
   open,
   bill,
+  storeSettings,
   onClose,
 }: Props) {
   const invoiceRef =
@@ -185,6 +190,9 @@ function BillViewDialog({
             <div ref={invoiceRef}>
               <CustomerInvoiceTemplate
                 invoice={bill}
+                storeSettings={
+                  storeSettings
+                }
               />
             </div>
           </Box>

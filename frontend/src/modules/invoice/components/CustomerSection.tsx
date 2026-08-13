@@ -93,6 +93,15 @@ function CustomerSection({
                   {option.mobile ||
                     'No Mobile'}
                 </Typography>
+
+                {option.address && (
+                  <Typography
+                    variant="body2"
+                    color="text.secondary"
+                  >
+                    {option.address}
+                  </Typography>
+                )}
               </Box>
             </Box>
           )}
@@ -144,6 +153,14 @@ function CustomerSection({
             {selectedCustomer.mobile ||
               'No Mobile Number'}
           </Typography>
+
+          {selectedCustomer.address && (
+            <Typography
+              color="text.secondary"
+            >
+              {selectedCustomer.address}
+            </Typography>
+          )}
         </Paper>
       )}
     </Paper>

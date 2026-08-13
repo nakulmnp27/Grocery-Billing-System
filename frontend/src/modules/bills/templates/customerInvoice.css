@@ -242,7 +242,7 @@
 
     justify-content:space-between;
 
-    padding:12px 0;
+    padding:0;
 
     border-bottom:1px solid black;
 
@@ -252,11 +252,45 @@
 
     width:35%;
 
+    border-right:1px solid black;
+
+    min-height:92px;
+
+    padding:2px 4px;
+
+    font-size:13px;
+
+}
+
+.to-title{
+
+    margin-bottom:6px;
+
+}
+
+.to-details p{
+
+    margin:4px 0;
+
 }
 
 .customer-details{
 
-    width:60%;
+    width:65%;
+
+    min-height:92px;
+
+}
+
+.customer-details-title{
+
+    margin:0;
+
+    padding:2px 4px;
+
+    border-bottom:1px solid black;
+
+    font-weight:700;
 
 }
 
@@ -269,6 +303,8 @@
 .customer-details p{
 
     margin:4px 0;
+
+    padding:0 6px;
 
 }
 

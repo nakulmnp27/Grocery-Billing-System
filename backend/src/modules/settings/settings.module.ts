@@ -9,5 +9,6 @@ import { SettingsRepository } from './settings.repository';
     SettingsService,
     SettingsRepository,
   ],
+  exports: [SettingsRepository],
 })
 export class SettingsModule {}

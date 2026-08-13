@@ -17,9 +17,14 @@ import {
 import type { Bill } from '../bill.types';
 
 import CustomerInvoiceDownload from './CustomerInvoiceDownload';
+import type {
+  StoreSettings,
+} from '../../settings/settings.types';
 
 type Props = {
   bills: Bill[];
+
+  storeSettings: StoreSettings | null;
 
   onView: (
     bill: Bill,
@@ -28,6 +33,7 @@ type Props = {
 
 function BillsTable({
   bills,
+  storeSettings,
   onView,
 }: Props) {
   if (bills.length === 0) {
@@ -158,10 +164,16 @@ function BillsTable({
 
 <CustomerInvoiceDownload
   bill={bill}
+  storeSettings={
+    storeSettings
+  }
 />
 
 <InternalInvoiceDownload
   bill={bill}
+  storeSettings={
+    storeSettings
+  }
 />  
                 </TableCell>
               </TableRow>

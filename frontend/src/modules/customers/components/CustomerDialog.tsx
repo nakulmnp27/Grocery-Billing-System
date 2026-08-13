@@ -41,6 +41,7 @@ const getDefaultValues = (
 ): CreateCustomer => ({
   name: customer?.name ?? '',
   mobile: customer?.mobile ?? '',
+  address: customer?.address ?? '',
 });
 
 function CustomerDialog({
@@ -128,6 +129,26 @@ function CustomerDialog({
                       /^[6-9]\d{9}$/,
                     message:
                       'Enter a valid mobile number.',
+                  },
+                })}
+              />
+            </Grid>
+
+            <Grid size={12}>
+              <TextField
+                fullWidth
+                multiline
+                minRows={3}
+                label="Address"
+                error={!!errors.address}
+                helperText={
+                  errors.address?.message
+                }
+                {...register('address', {
+                  maxLength: {
+                    value: 500,
+                    message:
+                      'Address must be 500 characters or less.',
                   },
                 })}
               />

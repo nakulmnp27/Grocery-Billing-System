@@ -23,6 +23,7 @@ function BillsPage() {
     loadBills,
 
     selectedBill,
+    storeSettings,
     viewDialogOpen,
     openViewDialog,
     closeViewDialog,
@@ -55,17 +56,26 @@ function BillsPage() {
 
       <BillsTable
         bills={bills}
+        storeSettings={
+          storeSettings
+        }
         onView={openViewDialog}
       />
 
       <BillViewDialog
         open={viewDialogOpen}
         bill={selectedBill}
+        storeSettings={
+          storeSettings
+        }
         onClose={closeViewDialog}
       />
       <InternalInvoiceViewDialog
   open={internalViewDialogOpen}
   bill={selectedBill}
+  storeSettings={
+    storeSettings
+  }
   onClose={closeInternalCopy}
 />
     </>

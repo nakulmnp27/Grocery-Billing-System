@@ -19,6 +19,12 @@ import {
   getBills,
   getBillById,
 } from '../bill.service';
+import {
+  getStoreSettings,
+} from '../../settings/settings.service';
+import type {
+  StoreSettings,
+} from '../../settings/settings.types';
 
 function useBills() {
   const [
@@ -35,6 +41,13 @@ function useBills() {
     selectedBill,
     setSelectedBill,
   ] = useState<Bill | null>(null);
+
+  const [
+    storeSettings,
+    setStoreSettings,
+  ] = useState<StoreSettings | null>(
+    null,
+  );
 
   const [
     viewDialogOpen,
@@ -118,6 +131,24 @@ function useBills() {
     loadBills();
   }, [loadBills]);
 
+  useEffect(() => {
+    const loadStoreSettings =
+      async () => {
+        try {
+          const response =
+            await getStoreSettings();
+
+          setStoreSettings(
+            response.data,
+          );
+        } catch {
+          setStoreSettings(null);
+        }
+      };
+
+    loadStoreSettings();
+  }, []);
+
   const [
   internalViewDialogOpen,
   setInternalViewDialogOpen,
@@ -185,6 +216,7 @@ const closeInternalCopy = () => {
     loadBills,
 
     selectedBill,
+    storeSettings,
     viewDialogOpen,
 
     openViewDialog,

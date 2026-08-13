@@ -23,6 +23,8 @@ export interface CustomerCopy {
 
   customerMobile: string | null;
 
+  customerAddress: string | null;
+
   createdAt: Date;
 
   items: CustomerCopyItem[];

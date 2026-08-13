@@ -42,9 +42,6 @@ export const PRODUCT_VALIDATION = {
   NAME_REQUIRED:
     'Product name is required.',
 
-  HSN_REQUIRED:
-    'HSN code is required.',
-
   GST_REQUIRED:
     'GST is required.',
 

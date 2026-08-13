@@ -2,6 +2,13 @@ export type BillStatus =
   | 'DRAFT'
   | 'COMPLETED';
 
+export type BillStoreSettings = {
+  storeName: string;
+  gstNumber: string;
+  phoneNumber: string;
+  address: string;
+};
+
 export type BillItem = {
   id: number;
   invoiceId: number;
@@ -27,6 +34,7 @@ export type Bill = {
   customerId: number | null;
   customerName: string;
   customerMobile: string | null;
+  customerAddress: string | null;
   subTotal: number | string;
   totalGst: number | string;
   totalProfit: number | string;

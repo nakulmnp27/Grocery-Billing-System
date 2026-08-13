@@ -1,0 +1,2 @@
+ALTER TABLE "products"
+ALTER COLUMN "hsn_code" DROP NOT NULL;
