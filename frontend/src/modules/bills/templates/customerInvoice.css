@@ -1,311 +1,95 @@
-/* .a4-page {
-  width: 210mm;
-  min-height: 297mm;
-  margin: 0 auto;
-  background: white;
-  color: black;
-  padding: 10mm;
-  box-sizing: border-box;
-  border: 1px solid #000;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 13px;
+.invoice-page {
+    width: 210mm;
+    min-height: 297mm;
+    height: auto;
+    margin: auto;
+    padding: 10mm;
+    box-sizing: border-box;
+    background: white;
+    border: 1px solid #000;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #000;
+    display: flex;
+    flex-direction: column;
 }
 
-.invoice-table {
-  width: 100%;
-  border-collapse: collapse;
+.invoice-header {
+    border-bottom: 1px solid black;
 }
 
-.invoice-table th,
-.invoice-table td {
-  border: 1px solid black;
-  padding: 4px 6px;
+.top-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
 }
 
-.invoice-table th {
-  text-align: center;
-  font-weight: bold;
+.shop-details {
+    text-align: center;
+    margin: 12px 0;
 }
 
-.text-center {
-  text-align: center;
+.shop-details h1 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
 }
 
-.text-right {
-  text-align: right;
+.shop-details p {
+    margin: 3px 0;
+    font-size: 13px;
 }
 
-.text-bold {
-  font-weight: bold;
-}
-
-.section {
-  margin-top: 12px;
-}
-
-.header-row {
-  display: flex;
-  justify-content: space-between;
-}
-
-.store-name {
-  text-align: center;
-  font-size: 26px;
-  font-weight: bold;
-  margin-top: 8px;
-}
-
-.store-address {
-  text-align: center;
-  margin-bottom: 8px;
-}
-
-.bill-header {
-  display: flex;
-  justify-content: space-between;
-  border-top: 1px solid black;
-  border-bottom: 1px solid black;
-  padding: 8px 0;
-  margin-top: 8px;
+.bill-row {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid black;
+    padding: 10px 0;
+    font-weight: 600;
 }
 
 .customer-section {
-  display: flex;
-  justify-content: space-between;
-  margin: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0;
+    border-bottom: 1px solid black;
 }
 
-.footer {
-  margin-top: 30px;
-  text-align: center;
+.to-section {
+    width: 35%;
+    border-right: 1px solid black;
+    min-height: 92px;
+    padding: 2px 4px;
+    font-size: 13px;
 }
 
-.customer-section {
-  display: flex;
-  justify-content: space-between;
-  border-bottom: 1px solid black;
-  padding: 10px 0;
+.to-title {
+    margin-bottom: 6px;
 }
 
-.customer-left {
-  width: 40%;
+.to-details p {
+    margin: 4px 0;
 }
 
-.customer-right {
-  width: 60%;
+.customer-details {
+    width: 65%;
+    min-height: 92px;
 }
 
-.customer-right div {
-  margin-bottom: 3px;
+.customer-details-title {
+    margin: 0;
+    padding: 2px 4px;
+    border-bottom: 1px solid black;
+    font-weight: 700;
 }
 
-.bottom-section {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 16px;
+.customer-details h4 {
+    margin: 0 0 8px;
 }
 
-.gst-section {
-  width: 60%;
-}
-
-.totals-section {
-  width: 40%;
-}
-
-.bank-details {
-  margin-top: 12px;
-  border: 1px solid black;
-  padding: 8px;
-  font-size: 12px;
-}
-
-.section-title {
-  font-weight: bold;
-  margin-bottom: 6px;
-}
-
-.invoice-footer {
-  margin-top: 25px;
-}
-
-.amount-words {
-  border: 1px solid black;
-  padding: 8px;
-  min-height: 55px;
-}
-
-.signature-section {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 35px;
-}
-
-.receiver-sign,
-.authorised-sign {
-  width: 180px;
-  text-align: center;
-  border-top: 1px solid black;
-  padding-top: 6px;
-}
-
-.thank-you {
-  margin-top: 35px;
-  text-align: center;
-  font-weight: bold;
-} */
-
-.invoice-page{
-
-    width:210mm;
-
-    min-height:297mm;
-
-    margin:auto;
-
-    background:white;
-
-    border:2px solid black;
-
-    padding:10mm;
-
-    box-sizing:border-box;
-
-    font-family:Arial, Helvetica, sans-serif;
-
-    color:#000;
-
-}
-
-.invoice-header{
-
-    border-bottom:1px solid black;
-
-}
-
-.top-row{
-
-    display:flex;
-
-    justify-content:space-between;
-
-    font-size:13px;
-
-}
-
-.shop-details{
-
-    text-align:center;
-
-    margin:12px 0;
-
-}
-
-.shop-details h1{
-
-    margin:0;
-
-    font-size:30px;
-
-    font-weight:700;
-
-    letter-spacing:1px;
-
-}
-
-.shop-details p{
-
-    margin:3px 0;
-
-    font-size:13px;
-
-}
-
-.bill-row{
-
-    display:flex;
-
-    justify-content:space-between;
-
-    border-top:1px solid black;
-
-    padding:10px 0;
-
-    font-weight:600;
-
-}
-
-.customer-section{
-
-    display:flex;
-
-    justify-content:space-between;
-
-    padding:0;
-
-    border-bottom:1px solid black;
-
-}
-
-.to-section{
-
-    width:35%;
-
-    border-right:1px solid black;
-
-    min-height:92px;
-
-    padding:2px 4px;
-
-    font-size:13px;
-
-}
-
-.to-title{
-
-    margin-bottom:6px;
-
-}
-
-.to-details p{
-
-    margin:4px 0;
-
-}
-
-.customer-details{
-
-    width:65%;
-
-    min-height:92px;
-
-}
-
-.customer-details-title{
-
-    margin:0;
-
-    padding:2px 4px;
-
-    border-bottom:1px solid black;
-
-    font-weight:700;
-
-}
-
-.customer-details h4{
-
-    margin:0 0 8px;
-
-}
-
-.customer-details p{
-
-    margin:4px 0;
-
-    padding:0 6px;
-
+.customer-details p {
+    margin: 4px 0;
+    padding: 0 6px;
 }
 
 .items-section {
@@ -313,24 +97,19 @@
     padding-bottom: 8px;
 }
 
-.summary-section{
-
-    min-height:180px;
-
-    border-bottom:1px solid black;
-
-}
-
-.footer-section{
-
-    min-height:120px;
-
-}
-
 .invoice-table {
     width: 100%;
     border-collapse: collapse;
     table-layout: fixed;
+}
+
+.invoice-table thead {
+    display: table-header-group;
+}
+
+.invoice-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
 }
 
 .invoice-table th,
@@ -395,88 +174,10 @@
 }
 
 .summary-section {
-    display: flex;
-    gap: 10px;
-    padding-top: 10px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid black;
-}
-
-.gst-summary {
-    width: 60%;
-}
-
-.right-summary {
-    width: 40%;
-}
-
-.summary-title {
-    font-weight: 700;
-    font-size: 13px;
-    margin-bottom: 5px;
-}
-
-.totals-table td {
-    padding: 7px 8px;
-}
-
-.grand-total-row td {
-    font-weight: 700;
-    font-size: 14px;
-    background: #f5f5f5;
-}
-
-.bank-details {
-    border: 1px solid black;
-    padding: 8px;
-    margin-top: 10px;
-    font-size: 12px;
-    line-height: 1.8;
-}
-
-.footer-section {
-    padding-top: 12px;
-}
-
-.amount-words {
-    border: 1px solid black;
-    padding: 8px;
-    min-height: 45px;
-}
-
-.footer-title {
-    font-weight: 700;
-    margin-bottom: 5px;
-}
-
-.signature-row {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 35px;
-}
-
-.signature-box {
-    width: 180px;
-    text-align: center;
-    font-size: 12px;
-}
-
-.signature-space {
-    height: 35px;
-    border-bottom: 1px solid black;
-    margin-bottom: 6px;
-}
-
-.thank-you {
-    text-align: center;
-    font-weight: 700;
-    margin-top: 25px;
-    line-height: 1.6;
-}
-
-.summary-section {
     width: 100%;
     border-bottom: 1px solid black;
+    break-inside: avoid;
+    page-break-inside: avoid;
 }
 
 .bottom-table {
@@ -528,10 +229,7 @@
 }
 
 .footer-section {
-    flex: 1;
-    display: flex;
-    align-items: flex-end;
-    padding-top: 10px;
+    padding-top: 12px;
 }
 
 .footer-note {
@@ -545,21 +243,28 @@
 .footer-note span:last-child {
     margin-left: auto;
 }
-.invoice-page {
-    width: 210mm;
-    height: 297mm;
-    margin: auto;
-    padding: 10mm;
-    box-sizing: border-box;
-    background: white;
-    border: 1px solid #000;
-    font-family: Arial, Helvetica, sans-serif;
-    color: #000;
-    display: flex;
-    flex-direction: column;
-}
 
-.items-section {
-    border-bottom: 1px solid black;
-    padding-bottom: 8px;
+@media print {
+    .invoice-page {
+        width: 210mm;
+        min-height: 297mm;
+        height: auto;
+        margin: 0;
+        border: 1px solid #000;
+    }
+
+    .invoice-table {
+        break-inside: auto;
+        page-break-inside: auto;
+    }
+
+    .invoice-table tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .summary-section {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
 }

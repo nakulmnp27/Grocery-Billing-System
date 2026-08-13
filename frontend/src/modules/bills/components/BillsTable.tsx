@@ -3,6 +3,7 @@ import InternalInvoiceDownload from './InternalInvoiceDownload';
 
 import {
   Chip,
+  CircularProgress,
   IconButton,
   Paper,
   Table,
@@ -14,9 +15,14 @@ import {
   Tooltip,
 } from '@mui/material';
 
+import {
+  useState,
+} from 'react';
+
 import type { Bill } from '../bill.types';
 
 import CustomerInvoiceDownload from './CustomerInvoiceDownload';
+
 import type {
   StoreSettings,
 } from '../../settings/settings.types';
@@ -36,6 +42,11 @@ function BillsTable({
   storeSettings,
   onView,
 }: Props) {
+  const [
+    viewingBillId,
+    setViewingBillId,
+  ] = useState<number | null>(null);
+
   if (bills.length === 0) {
     return (
       <Paper
@@ -48,6 +59,26 @@ function BillsTable({
       </Paper>
     );
   }
+
+  const handleView = async (
+    bill: Bill,
+  ) => {
+    if (
+      viewingBillId !== null
+    ) {
+      return;
+    }
+
+    try {
+      setViewingBillId(
+        bill.id,
+      );
+
+      await onView(bill);
+    } finally {
+      setViewingBillId(null);
+    }
+  };
 
   return (
     <TableContainer
@@ -96,88 +127,114 @@ function BillsTable({
 
         <TableBody>
           {bills.map(
-            (bill) => (
-              <TableRow
-                hover
-                key={bill.id}
-              >
-                <TableCell>
-                  {bill.invoiceNumber}
-                </TableCell>
+            (bill) => {
+              const isViewing =
+                viewingBillId ===
+                bill.id;
 
-                <TableCell>
-                  {bill.customerName}
-                </TableCell>
-
-                <TableCell>
-                  {new Date(
-                    bill.createdAt,
-                  ).toLocaleDateString()}
-                </TableCell>
-
-                <TableCell
-                  align="center"
+              return (
+                <TableRow
+                  hover
+                  key={bill.id}
                 >
-                  {
-                    bill.invoiceItems
-                      .length
-                  }
-                </TableCell>
-
-                <TableCell
-                  align="right"
-                >
-                  ₹
-                  {Number(
-                    bill.grandTotal,
-                  ).toFixed(3)}
-                </TableCell>
-
-                <TableCell
-                  align="center"
-                >
-                  <Chip
-                    size="small"
-                    label={bill.status}
-                    color={
-                      bill.status ===
-                      'COMPLETED'
-                        ? 'success'
-                        : 'warning'
+                  <TableCell>
+                    {
+                      bill.invoiceNumber
                     }
-                  />
-                </TableCell>
+                  </TableCell>
 
-                <TableCell
-                  align="center"
-                >
-<Tooltip title="View">
-  <IconButton
-    color="primary"
-    onClick={() =>
-      onView(bill)
-    }
-  >
-    <VisibilityIcon />
-  </IconButton>
-</Tooltip>
+                  <TableCell>
+                    {
+                      bill.customerName
+                    }
+                  </TableCell>
 
-<CustomerInvoiceDownload
-  bill={bill}
-  storeSettings={
-    storeSettings
-  }
-/>
+                  <TableCell>
+                    {new Date(
+                      bill.createdAt,
+                    ).toLocaleDateString()}
+                  </TableCell>
 
-<InternalInvoiceDownload
-  bill={bill}
-  storeSettings={
-    storeSettings
-  }
-/>  
-                </TableCell>
-              </TableRow>
-            ),
+                  <TableCell
+                    align="center"
+                  >
+                    {
+                      bill.invoiceItems
+                        .length
+                    }
+                  </TableCell>
+
+                  <TableCell
+                    align="right"
+                  >
+                    ₹
+                    {Number(
+                      bill.grandTotal,
+                    ).toFixed(3)}
+                  </TableCell>
+
+                  <TableCell
+                    align="center"
+                  >
+                    <Chip
+                      size="small"
+                      label={
+                        bill.status
+                      }
+                      color={
+                        bill.status ===
+                        'COMPLETED'
+                          ? 'success'
+                          : 'warning'
+                      }
+                    />
+                  </TableCell>
+
+                  <TableCell
+                    align="center"
+                  >
+                    <Tooltip title="View">
+                      <span>
+                        <IconButton
+                          color="primary"
+                          onClick={() =>
+                            handleView(
+                              bill,
+                            )
+                          }
+                          disabled={
+                            viewingBillId !==
+                              null
+                          }
+                        >
+                          {isViewing ? (
+                            <CircularProgress
+                              size={20}
+                            />
+                          ) : (
+                            <VisibilityIcon />
+                          )}
+                        </IconButton>
+                      </span>
+                    </Tooltip>
+
+                    <CustomerInvoiceDownload
+                      bill={bill}
+                      storeSettings={
+                        storeSettings
+                      }
+                    />
+
+                    <InternalInvoiceDownload
+                      bill={bill}
+                      storeSettings={
+                        storeSettings
+                      }
+                    />
+                  </TableCell>
+                </TableRow>
+              );
+            },
           )}
         </TableBody>
       </Table>
