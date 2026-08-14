@@ -103,6 +103,12 @@ model Invoice {
 
   invoiceNumber String @unique @map("invoice_number")
 
+  parentInvoiceId Int? @map("parent_invoice_id")
+
+  parentInvoice Invoice? @relation("InvoiceVersions", fields: [parentInvoiceId], references: [id])
+
+  childInvoices Invoice[] @relation("InvoiceVersions")
+
   customerId Int? @map("customer_id")
   customer Customer? @relation(fields: [customerId], references: [id])
 
@@ -117,13 +123,16 @@ model Invoice {
   totalProfit Decimal @db.Decimal(10,3) @map("total_profit")
 
   grandTotal Decimal @db.Decimal(10,3) @map("grand_total")
+
   status InvoiceStatus @default(DRAFT)
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
   invoiceItems InvoiceItem[]
+
   @@index([status])
+  @@index([parentInvoiceId])
 
   @@map("invoices")
 }

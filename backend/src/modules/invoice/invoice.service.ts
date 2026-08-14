@@ -90,36 +90,6 @@ export class InvoiceService {
       customerAddress =
         customer.address;
     }
-
-    // const productIds = createInvoiceDto.items.map(
-    //   (item) => item.productId,
-    // );
-
-    // const unitIds = createInvoiceDto.items.map(
-    //   (item) => item.unitId,
-    // );
-
-    // const products =
-    //   await this.invoiceRepository.findProductsByIds(
-    //     productIds,
-    //   );
-
-    // if (products.length !== productIds.length) {
-    //   throw new NotFoundException(
-    //     invoiceMessages.productNotFound,
-    //   );
-    // }
-
-    // const units =
-    //   await this.invoiceRepository.findUnitsByIds(
-    //     unitIds,
-    //   );
-
-    // if (units.length !== unitIds.length) {
-    //   throw new NotFoundException(
-    //     invoiceMessages.unitNotFound,
-    //   );
-    // }
     const productIds = createInvoiceDto.items.map(
   (item) => item.productId,
 );
@@ -232,35 +202,31 @@ if (units.length !== unitIds.length) {
         calculationItems,
       );
 
-      if (
+if (
   createInvoiceDto.status ===
   invoiceStatus.draft &&
   createInvoiceDto.customerId
 ) {
   const existingDraft =
-    await this.invoiceRepository.findDraftByCustomerId(
-      createInvoiceDto.customerId,
-    );
+    createInvoiceDto.parentInvoiceId
+      ? await this.invoiceRepository.findDraftByParentInvoiceId(
+          createInvoiceDto.parentInvoiceId,
+        )
+      : await this.invoiceRepository.findDraftByCustomerId(
+          createInvoiceDto.customerId,
+        );
 
   if (existingDraft) {
     const invoice =
       await this.invoiceRepository.updateDraft(
         existingDraft.id,
-
         customerName,
-
         customerMobile,
-
         customerAddress,
-
         subTotal,
-
         totalGst,
-
         totalProfit,
-
         grandTotal,
-
         invoiceItems,
       );
 
@@ -306,4 +272,19 @@ async findDraftByCustomerId(
     data: draft,
   };
 }
+
+async findEditDraft(
+  parentInvoiceId: number,
+) {
+  const draft =
+    await this.invoiceRepository.findDraftByParentInvoiceId(
+      parentInvoiceId,
+    );
+
+  return {
+    success: true,
+    data: draft,
+  };
 }
+}
+

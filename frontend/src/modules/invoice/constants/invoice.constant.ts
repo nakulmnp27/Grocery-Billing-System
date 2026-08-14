@@ -10,6 +10,9 @@ export const INVOICE_API = {
   GET_BY_ID: '/invoices',
 
   GET_DRAFT: '/invoices/draft',
+
+  GET_EDIT_DRAFT:
+  '/invoices/edit-draft',
 };
 
 export const GST_OPTIONS = [

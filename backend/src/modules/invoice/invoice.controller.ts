@@ -54,7 +54,18 @@ export class InvoiceController {
       customerId,
     );
   }
-
+    @Get('edit-draft/:parentInvoiceId')
+findEditDraft(
+  @Param(
+    'parentInvoiceId',
+    ParseIntPipe,
+  )
+  parentInvoiceId: number,
+) {
+  return this.invoiceService.findEditDraft(
+    parentInvoiceId,
+  );
+}
   @Get(':id')
   @ApiOperation({
     summary: 'Get invoice by id',
