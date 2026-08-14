@@ -95,7 +95,6 @@ function InvoicePage() {
    saveDraft,
    handleCustomerChange,
      isEditMode,
-  editLoading,
   } = useInvoice();
 
   const hasUnsavedChanges =
