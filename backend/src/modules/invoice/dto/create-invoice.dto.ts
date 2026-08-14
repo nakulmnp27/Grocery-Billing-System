@@ -40,4 +40,8 @@ export class CreateInvoiceDto {
 })
 @IsEnum(InvoiceStatus)
 status: InvoiceStatus;
+
+@IsOptional()
+@IsInt()
+parentInvoiceId?: number;
 }

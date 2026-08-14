@@ -55,3 +55,27 @@ export const getDraftInvoice =
 
     return response.data;
   };
+
+  export const getEditDraftInvoice =
+  async (
+    parentInvoiceId: number,
+  ) => {
+    const response =
+      await axiosInstance.get<InvoiceResponse>(
+        `${INVOICE_API.GET_EDIT_DRAFT}/${parentInvoiceId}`,
+      );
+
+    return response.data;
+  };
+
+  export const getInvoiceById =
+  async (
+    invoiceId: number,
+  ) => {
+    const response =
+      await axiosInstance.get<InvoiceResponse>(
+        `/invoices/${invoiceId}`,
+      );
+
+    return response.data;
+  };

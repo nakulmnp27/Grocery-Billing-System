@@ -43,6 +43,10 @@ const router =
           element: <InvoicePage />,
         },
         {
+          path: '/invoice/:id',
+          element: <InvoicePage />,
+        },
+        {
           path: '/bills',
           element: <BillsPage />,
         },

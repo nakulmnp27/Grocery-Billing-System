@@ -5,6 +5,10 @@ import {
   useState,
 } from 'react';
 
+import {
+  useParams,
+} from 'react-router-dom';
+
 import toast from 'react-hot-toast';
 
 import useUnsavedChanges from '../../../common/hooks/useUnsavedChanges';
@@ -14,6 +18,8 @@ import {
   getInvoiceCustomers,
   getInvoiceProducts,
   getDraftInvoice,
+  getInvoiceById,
+  getEditDraftInvoice,
 } from '../invoice.service';
 
 import {
@@ -93,6 +99,20 @@ const mapDraftInvoiceItems = (
   }));
 
 function useInvoice() {
+    const { id } =
+    useParams();
+
+  const editInvoiceId =
+    id ? Number(id) : null;
+
+  const isEditMode =
+    editInvoiceId !== null &&
+    !Number.isNaN(editInvoiceId);
+
+    const [
+  editLoading,
+  setEditLoading,
+] = useState(false);
   const [loading, setLoading] =
     useState(true);
 
@@ -118,6 +138,11 @@ function useInvoice() {
   ] = useState<InvoiceItemDraft>(
     createEmptyCurrentItem(),
   );
+
+  const [
+    generateInvoiceDialogOpen,
+    setGenerateInvoiceDialogOpen,
+  ] = useState(false);
 
   const [
     invoiceItems,
@@ -542,14 +567,16 @@ const createNewCustomer = async (
         {
           customerId:
             selectedCustomer.id,
-            status,
 
-        //   customerName:
-        //     selectedCustomer.name,
+          ...(isEditMode &&
+          editInvoiceId
+            ? {
+                parentInvoiceId:
+                  editInvoiceId,
+              }
+            : {}),
 
-        //   customerMobile:
-        //     selectedCustomer.mobile ??
-        //     '',
+          status,
 
           items:
             invoiceItems.map(
@@ -603,13 +630,121 @@ toast.success(
       }
     };
 
+    const loadEditInvoice =
+  useCallback(async () => {
+    if (
+      !isEditMode ||
+      !editInvoiceId
+    ) {
+      return;
+    }
+
+    try {
+      setEditLoading(true);
+
+      const draftResult =
+        await getEditDraftInvoice(
+          editInvoiceId,
+        );
+
+      let invoice =
+        draftResult?.data;
+
+      if (!invoice) {
+        const result =
+          await getInvoiceById(
+            editInvoiceId,
+          );
+
+        invoice =
+          result?.data;
+      }
+
+      if (!invoice) {
+        toast.error(
+          INVOICE_MESSAGES.FETCH_ERROR,
+        );
+
+        return;
+      }
+
+      const customer =
+        customers.find(
+          (item) =>
+            item.id ===
+            invoice.customerId,
+        );
+
+      if (!customer) {
+        toast.error(
+          INVOICE_MESSAGES.CUSTOMER_REQUIRED,
+        );
+
+        return;
+      }
+
+      const loadedItems =
+        mapDraftInvoiceItems(
+          invoice.invoiceItems ?? [],
+        );
+
+      setSelectedCustomer(
+        customer,
+      );
+
+      setInvoiceItems(
+        loadedItems,
+      );
+
+      resetCurrentItem();
+    } catch (error: any) {
+      const message =
+        error?.response?.data
+          ?.message ??
+        INVOICE_MESSAGES.FETCH_ERROR;
+
+      toast.error(message);
+    } finally {
+      setEditLoading(false);
+    }
+  }, [
+    customers,
+    editInvoiceId,
+    isEditMode,
+  ]);
+
+    useEffect(() => {
+  if (
+    !loading &&
+    customers.length > 0 &&
+    isEditMode
+  ) {
+    loadEditInvoice();
+  }
+}, [
+  loading,
+  customers,
+  isEditMode,
+  loadEditInvoice,
+]);
+
 const saveDraft = async () => {
   await submitInvoice(
     INVOICE_STATUS.DRAFT,
   );
 };
 
-const generateInvoice = async () => {
+const generateInvoice = () => {
+  setGenerateInvoiceDialogOpen(true);
+};
+
+const closeGenerateInvoiceDialog = () => {
+  setGenerateInvoiceDialogOpen(false);
+};
+
+const confirmGenerateInvoice = async () => {
+  setGenerateInvoiceDialogOpen(false);
+
   await submitInvoice(
     INVOICE_STATUS.COMPLETED,
   );
@@ -658,10 +793,17 @@ const selectedUnits =
         currentItem,
       );
     }, [currentItem]);
-      return {
+
+  return {
     loading,
 
     saving,
+
+    editLoading,
+
+    isEditMode,
+
+    editInvoiceId,
 
     customers,
 
@@ -707,24 +849,29 @@ const selectedUnits =
 
     generateInvoice,
 
-updateCurrentItem,
+    generateInvoiceDialogOpen,
 
-  customerDialogOpen,
+    closeGenerateInvoiceDialog,
 
-  openCustomerDialog,
+    confirmGenerateInvoice,
 
-  closeCustomerDialog,
+    updateCurrentItem,
 
-  createNewCustomer,
+    customerDialogOpen,
 
-  keepCurrentInvoiceItems,
+    openCustomerDialog,
 
-  loadPendingDraft,
+    closeCustomerDialog,
 
-  clearPendingDraftState,
+    createNewCustomer,
+
+    keepCurrentInvoiceItems,
+
+    loadPendingDraft,
+
+    clearPendingDraftState,
 
     saveDraft,
-
   };
 }
 

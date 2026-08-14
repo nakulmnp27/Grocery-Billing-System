@@ -2,6 +2,10 @@ import {
   Button,
   Grid,
   Box,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
 } from '@mui/material';
 import { useEffect, useState } from 'react';
 
@@ -24,6 +28,7 @@ import useInvoice from './hooks/useInvoice';
 import CustomerDialog from '../customers/components/CustomerDialog';
 import { useBlocker } from 'react-router-dom';
 import UnsavedChangesDialog from './components/UnsavedChangesDialog'
+import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 
 function InvoicePage() {
   const {
@@ -66,6 +71,9 @@ function InvoicePage() {
     updateInvoiceItem,
 
     generateInvoice,
+      generateInvoiceDialogOpen,
+  closeGenerateInvoiceDialog,
+  confirmGenerateInvoice,
 
       customerDialogOpen,
 
@@ -86,6 +94,8 @@ function InvoicePage() {
   clearPendingDraftState,
    saveDraft,
    handleCustomerChange,
+     isEditMode,
+  editLoading,
   } = useInvoice();
 
   const hasUnsavedChanges =
@@ -113,10 +123,18 @@ useEffect(() => {
 }, [blocker]);
   return (
     <>
-      <PageHeader
-        title="Create Invoice"
-        subtitle="Create and generate customer invoices."
-      />
+<PageHeader
+  title={
+    isEditMode
+      ? 'Edit Invoice'
+      : 'Create Invoice'
+  }
+  subtitle={
+    isEditMode
+      ? 'Edit and generate the updated invoice.'
+      : 'Create and generate customer invoices.'
+  }
+/>
 
 <CustomerSection
   customers={customers}
@@ -204,6 +222,56 @@ useEffect(() => {
     Generate Invoice
   </Button>
 </Box>
+  <Dialog
+  open={generateInvoiceDialogOpen}
+  onClose={closeGenerateInvoiceDialog}
+>
+  <DialogTitle
+    sx={{
+      display: 'flex',
+      alignItems: 'center',
+      gap: 1,
+    }}
+  >
+    <WarningAmberIcon
+      color="warning"
+    />
+    Generate Bill?
+  </DialogTitle>
+
+  <DialogContent>
+    <strong>
+      Are you sure you want to
+      generate this bill?
+    </strong>
+
+    <br />
+
+    All items currently in the
+    draft will be removed after
+    the bill is generated.
+  </DialogContent>
+
+  <DialogActions>
+    <Button
+      onClick={
+        closeGenerateInvoiceDialog
+      }
+    >
+      Cancel
+    </Button>
+
+    <Button
+      onClick={
+        confirmGenerateInvoice
+      }
+      variant="contained"
+      color="primary"
+    >
+      Generate Bill
+    </Button>
+  </DialogActions>
+</Dialog>
 
       <Grid
         container

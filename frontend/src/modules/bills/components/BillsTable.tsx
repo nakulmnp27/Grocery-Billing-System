@@ -1,5 +1,9 @@
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import InternalInvoiceDownload from './InternalInvoiceDownload';
+import EditIcon from '@mui/icons-material/Edit';
+import {
+  useNavigate,
+} from 'react-router-dom';
 
 import {
   Chip,
@@ -41,7 +45,10 @@ function BillsTable({
   bills,
   storeSettings,
   onView,
+  
 }: Props) {
+  const navigate =
+  useNavigate();
   const [
     viewingBillId,
     setViewingBillId,
@@ -215,6 +222,21 @@ function BillsTable({
                             <VisibilityIcon />
                           )}
                         </IconButton>
+
+                        {bill.status === 'COMPLETED' && (
+                          <Tooltip title="Edit Bill">
+                            <IconButton
+                              color="primary"
+                              onClick={() =>
+                                navigate(
+                                  `/invoice/${bill.id}`,
+                                )
+                              }
+                            >
+                              <EditIcon />
+                            </IconButton>
+                          </Tooltip>
+                        )}
                       </span>
                     </Tooltip>
 

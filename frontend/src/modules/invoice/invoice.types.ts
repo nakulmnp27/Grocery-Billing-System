@@ -75,21 +75,14 @@ export type InvoiceSummary = {
 export type InvoiceStatus = 'DRAFT' | 'COMPLETED';
 
 export type CreateInvoice = {
-  customerId?: number;
-
-//   customerName: string;
-
-//   customerMobile?: string;
+  customerId: number;
+  parentInvoiceId?: number;
   status: InvoiceStatus;
   items: {
     productId: number;
-
     unitId: number;
-
     quantity: number;
-
     purchaseRate: number;
-
     profitPerUnit: number;
   }[];
 };
